@@ -1,24 +1,90 @@
-<div class="page-hero">
-  <div class="chapter-label">Welcome</div>
-  <h1>You're now part of<br><em>the Urable team.</em></h1>
-  <div class="subtitle">This playbook is your single source of truth — from Day 1 through your first close and beyond. Keep it open as a pinned tab.</div>
-</div>
-<div class="welcome-banner">
-  <h2 style="margin-top:0; font-size:22px;">A Note from Ryan Buttenbaum</h2>
-  <p style="color:#c5cae0;">"The most important thing I want you to know about Urable and our team is that we are all here to help one another make Urable a success. There are no stupid questions on this team, and everyone is very approachable. Whenever something is unclear, please just ask me, Kris Abens, or Taylor Mulligan. You are immediately a valued member of this high-functioning team, and are now a part of our rapid growth."</p>
-  <p style="color: var(--muted); font-size: 13px;">— Ryan Buttenbaum, Director of Sales & Marketing</p>
-  <div class="quick-links">
-    <a class="quick-link" routerLink="/onboarding"><mat-icon class="ql-icon">checklist</mat-icon><div class="ql-label">Day 1 Checklist</div></a>
-    <a class="quick-link" routerLink="/training"><mat-icon class="ql-icon">school</mat-icon><div class="ql-label">Training Schedule</div></a>
-    <a class="quick-link" routerLink="/scripts"><mat-icon class="ql-icon">mic</mat-icon><div class="ql-label">Call Scripts</div></a>
-    <a class="quick-link" routerLink="/demo"><mat-icon class="ql-icon">desktop_windows</mat-icon><div class="ql-label">Demo Guide</div></a>
-    <a class="quick-link" routerLink="/objections"><mat-icon class="ql-icon">shield</mat-icon><div class="ql-label">Objections</div></a>
-    <a class="quick-link" routerLink="/cadence"><mat-icon class="ql-icon">event</mat-icon><div class="ql-label">AE Cadence</div></a>
-  </div>
-</div>
-<div class="stat-row">
-  <div class="stat-box"><div class="stat-num">400+</div><div class="stat-label">5-Star Reviews</div></div>
-  <div class="stat-box"><div class="stat-num">4 wks</div><div class="stat-label">Ramp to Independence</div></div>
-  <div class="stat-box"><div class="stat-num">60–70%</div><div class="stat-label">Target Demo → Paid</div></div>
-  <div class="stat-box"><div class="stat-num">&lt;5 min</div><div class="stat-label">Speed-to-Lead Goal</div></div>
-</div>
+
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Welcome</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-card class="page-hero">
+    <ion-card-header>
+      <ion-card-title>You're now part of <em>the Urable team.</em></ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <div class="subtitle">This playbook is your single source of truth — from Day 1 through your first close and beyond. Keep it open as a pinned tab.</div>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card class="welcome-banner">
+    <ion-card-header>
+      <ion-card-title>A Note from Ryan Buttenbaum</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p style="color:#c5cae0;">"The most important thing I want you to know about Urable and our team is that we are all here to help one another make Urable a success. There are no stupid questions on this team, and everyone is very approachable. Whenever something is unclear, please just ask me, Kris Abens, or Taylor Mulligan. You are immediately a valued member of this high-functioning team, and are now a part of our rapid growth."</p>
+      <p style="color: var(--muted); font-size: 13px;">— Ryan Buttenbaum, Director of Sales & Marketing</p>
+      <ion-list class="quick-links">
+        <ion-item button routerLink="/onboarding">
+          <ion-icon name="checkbox-outline" slot="start"></ion-icon>
+          <ion-label>Day 1 Checklist</ion-label>
+        </ion-item>
+        <ion-item button routerLink="/training">
+          <ion-icon name="school-outline" slot="start"></ion-icon>
+          <ion-label>Training Schedule</ion-label>
+        </ion-item>
+        <ion-item button routerLink="/scripts">
+          <ion-icon name="mic-outline" slot="start"></ion-icon>
+          <ion-label>Call Scripts</ion-label>
+        </ion-item>
+        <ion-item button routerLink="/demo">
+          <ion-icon name="desktop-outline" slot="start"></ion-icon>
+          <ion-label>Demo Guide</ion-label>
+        </ion-item>
+        <ion-item button routerLink="/objections">
+          <ion-icon name="shield-outline" slot="start"></ion-icon>
+          <ion-label>Objections</ion-label>
+        </ion-item>
+        <ion-item button routerLink="/cadence">
+          <ion-icon name="calendar-outline" slot="start"></ion-icon>
+          <ion-label>AE Cadence</ion-label>
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-grid class="stat-row">
+    <ion-row>
+      <ion-col size="3">
+        <ion-card class="stat-box">
+          <ion-card-content>
+            <div class="stat-num">400+</div>
+            <div class="stat-label">5-Star Reviews</div>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+      <ion-col size="3">
+        <ion-card class="stat-box">
+          <ion-card-content>
+            <div class="stat-num">4 wks</div>
+            <div class="stat-label">Ramp to Independence</div>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+      <ion-col size="3">
+        <ion-card class="stat-box">
+          <ion-card-content>
+            <div class="stat-num">60–70%</div>
+            <div class="stat-label">Target Demo → Paid</div>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+      <ion-col size="3">
+        <ion-card class="stat-box">
+          <ion-card-content>
+            <div class="stat-num">&lt;5 min</div>
+            <div class="stat-label">Speed-to-Lead Goal</div>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

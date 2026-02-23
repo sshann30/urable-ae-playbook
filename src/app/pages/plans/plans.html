@@ -1,63 +1,99 @@
-<div class="page-hero">
-  <div class="chapter-label">Chapter 2b · Know the Product</div>
-  <h1>Plans <em>& Pricing</em></h1>
-  <div class="subtitle">Know these cold — prospects will ask. Always check urable.com/pricing for the most current information.</div>
-</div>
 
-<div class="callout info">Current pricing is at <a href="https://urable.com/pricing" target="_blank">urable.com/pricing</a>. Free trials start on the <strong>Enterprise plan</strong> — full access to everything.</div>
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Plans & Pricing</ion-title>
+  </ion-toolbar>
+</ion-header>
 
-<div class="plan-grid">
-  <div class="plan-card">
-    <div class="plan-name express">Express</div>
-    <p style="font-size:12px; color:var(--muted); margin:4px 0 12px;">Great for solo operators getting started</p>
-    <ul class="plan-feature-list">
-      <li>Short-term reminders (scheduled, reminder, completed, review)</li>
-      <li>On my way message with ETA</li>
-      <li>Inspection photos</li>
-      <li>Approvals & PDF generation</li>
-      <li>Document uploading & storage</li>
-      <li>Mapping & Routing</li>
-      <li>Up to 5 employees</li>
-      <li>Employee time tracking</li>
-      <li>Profit analysis & reporting</li>
-      <li>Automated sales tax</li>
-      <li>Data export</li>
-    </ul>
-  </div>
-  <div class="plan-card featured">
-    <div class="plan-name pro">Pro ★ Most Popular</div>
-    <p style="font-size:12px; color:var(--muted); margin:4px 0 12px;">Best for growing businesses with teams</p>
-    <ul class="plan-feature-list">
-      <li>Everything in Express, plus:</li>
-      <li>Long-term reminders</li>
-      <li>Virtual Shop (online booking)</li>
-      <li>Urable Marketplace</li>
-      <li>Unlimited users</li>
-      <li>CarFax Integration</li>
-      <li>QuickBooks integration</li>
-      <li>Zapier integration</li>
-      <li>SiriusXM integration</li>
-      <li>Proposals</li>
-      <li>Shipping label generation & tracking</li>
-      <li>Line Item time tracking</li>
-      <li>Commission tracking</li>
-      <li>FB private user group membership</li>
-    </ul>
-  </div>
-  <div class="plan-card">
-    <div class="plan-name enterprise">Enterprise</div>
-    <p style="font-size:12px; color:var(--muted); margin:4px 0 12px;">For high-volume & complex operations</p>
-    <ul class="plan-feature-list">
-      <li>Everything in Pro, plus:</li>
-      <li>Workflows (full automation)</li>
-      <li>Subscriptions</li>
-      <li>Video Inspections</li>
-      <li>Automated follow-ups</li>
-      <li>Line Item Scheduling</li>
-      <li>Ability to send SMS & email campaigns</li>
-    </ul>
-  </div>
-</div>
+<ion-content>
+  <ion-card class="page-hero">
+    <ion-card-header>
+      <ion-card-title>Plans <em>& Pricing</em></ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <div class="subtitle">Know these cold — prospects will ask. Always check urable.com/pricing for the most current information.</div>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card color="info">
+    <ion-card-content>
+      <ion-label>Current pricing is at <a href="https://urable.com/pricing" target="_blank">urable.com/pricing</a>. Free trials start on the <strong>Enterprise plan</strong> — full access to everything.</ion-label>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-grid class="plan-grid">
+    <ion-row>
+      <ion-col size="4">
+        <ion-card class="plan-card">
+          <ion-card-header>
+            <ion-card-title><span class="plan-name express">Express</span></ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <ion-label style="font-size:12px; color:var(--muted); margin:4px 0 12px;">Great for solo operators getting started</ion-label>
+            <ion-list class="plan-feature-list">
+              <ion-item>Short-term reminders (scheduled, reminder, completed, review)</ion-item>
+              <ion-item>On my way message with ETA</ion-item>
+              <ion-item>Inspection photos</ion-item>
+              <ion-item>Approvals & PDF generation</ion-item>
+              <ion-item>Document uploading & storage</ion-item>
+              <ion-item>Mapping & Routing</ion-item>
+              <ion-item>Up to 5 employees</ion-item>
+              <ion-item>Employee time tracking</ion-item>
+              <ion-item>Profit analysis & reporting</ion-item>
+              <ion-item>Automated sales tax</ion-item>
+              <ion-item>Data export</ion-item>
+            </ion-list>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+      <ion-col size="4">
+        <ion-card class="plan-card featured">
+          <ion-card-header>
+            <ion-card-title><span class="plan-name pro">Pro ★ Most Popular</span></ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <ion-label style="font-size:12px; color:var(--muted); margin:4px 0 12px;">Best for growing businesses with teams</ion-label>
+            <ion-list class="plan-feature-list">
+              <ion-item>Everything in Express, plus:</ion-item>
+              <ion-item>Long-term reminders</ion-item>
+              <ion-item>Virtual Shop (online booking)</ion-item>
+              <ion-item>Urable Marketplace</ion-item>
+              <ion-item>Unlimited users</ion-item>
+              <ion-item>CarFax Integration</ion-item>
+              <ion-item>QuickBooks integration</ion-item>
+              <ion-item>Zapier integration</ion-item>
+              <ion-item>SiriusXM integration</ion-item>
+              <ion-item>Proposals</ion-item>
+              <ion-item>Shipping label generation & tracking</ion-item>
+              <ion-item>Line Item time tracking</ion-item>
+              <ion-item>Commission tracking</ion-item>
+              <ion-item>FB private user group membership</ion-item>
+            </ion-list>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+      <ion-col size="4">
+        <ion-card class="plan-card">
+          <ion-card-header>
+            <ion-card-title><span class="plan-name enterprise">Enterprise</span></ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <ion-label style="font-size:12px; color:var(--muted); margin:4px 0 12px;">For high-volume & complex operations</ion-label>
+            <ion-list class="plan-feature-list">
+              <ion-item>Everything in Pro, plus:</ion-item>
+              <ion-item>Workflows (full automation)</ion-item>
+              <ion-item>Subscriptions</ion-item>
+              <ion-item>Video Inspections</ion-item>
+              <ion-item>Automated follow-ups</ion-item>
+              <ion-item>Line Item Scheduling</ion-item>
+              <ion-item>Ability to send SMS & email campaigns</ion-item>
+            </ion-list>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>
 
 <h2>Positioning Plans in a Sales Call</h2>
 <div class="script-block" data-label="How to Recommend a Plan">

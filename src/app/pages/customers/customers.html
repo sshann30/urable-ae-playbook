@@ -1,48 +1,84 @@
-<div class="page-hero">
-  <div class="chapter-label">Chapter 2c · Know the Product</div>
-  <h1>Customer <em>Profiles</em></h1>
-  <div class="subtitle">Know who you're talking to before you pick up the phone. Tailor your pitch to their world.</div>
-</div>
 
-<div class="card-grid" style="grid-template-columns: repeat(3, 1fr);">
-  <div class="card" style="border-color: rgba(52,211,153,0.4);">
-    <div class="card-icon">🧑‍🔧</div>
-    <div class="card-title" style="color: var(--success);">Profile 1: The Solo Pro</div>
-    <div class="card-desc" style="color: #c5cae0; font-size: 13px; line-height: 1.6;">
-      <strong style="color:var(--text);">"Chuck in a Truck"</strong><br>
-      1 person · 10–30 jobs/mo · $50K–$250K/yr<br><br>
-      <strong style="color:var(--text);">Pain:</strong> Missed appointments, manual scheduling & invoicing, unprofessional image, delayed payments<br><br>
-      <strong style="color:var(--success);">Hook:</strong> "Run your business like a pro — even if it's just you."
-    </div>
-  </div>
-  <div class="card" style="border-color: rgba(240,180,41,0.4);">
-    <div class="card-icon">👥</div>
-    <div class="card-title" style="color: var(--gold);">Profile 2: The Growing Crew</div>
-    <div class="card-desc" style="color: #c5cae0; font-size: 13px; line-height: 1.6;">
-      <strong style="color:var(--text);">Owner + 2–5 employees</strong><br>
-      50–150 jobs/mo · $300K–$1.5M/yr<br><br>
-      <strong style="color:var(--text);">Pain:</strong> Team coordination chaos, jobs falling through cracks, leads slipping away, manual follow-ups<br><br>
-      <strong style="color:var(--gold);">Hook:</strong> "Manage your growing team without the chaos."
-    </div>
-  </div>
-  <div class="card" style="border-color: rgba(79,142,247,0.4);">
-    <div class="card-icon">🏢</div>
-    <div class="card-title" style="color: var(--accent);">Profile 3: The Powerhouse</div>
-    <div class="card-desc" style="color: #c5cae0; font-size: 13px; line-height: 1.6;">
-      <strong style="color:var(--text);">6+ employees, multiple teams</strong><br>
-      100–200+ jobs/mo · $2M–$5M+/yr<br><br>
-      <strong style="color:var(--text);">Pain:</strong> Multi-team scheduling, disconnected tools, lack of performance visibility<br><br>
-      <strong style="color:var(--accent);">Hook:</strong> "Operate at scale with precision and confidence."
-    </div>
-  </div>
-</div>
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Customer Profiles</ion-title>
+  </ion-toolbar>
+</ion-header>
 
-<h2>Discovery Questions by Profile</h2>
-<h3>For The Solo Pro</h3>
-<div class="script-block" data-label="Discovery">
-  "How are you currently handling bookings — are customers texting you directly? How much time do you spend going back and forth just to confirm a single job?"
-</div>
-<h3>For The Growing Crew</h3>
-<div class="script-block" data-label="Discovery" class="gold">
-  "With your team — how are you making sure everyone knows what they're working on each day? Are you using group texts, a shared calendar, or something else?"
-</div>
+<ion-content>
+  <ion-card class="page-hero">
+    <ion-card-header>
+      <ion-card-title>Customer <em>Profiles</em></ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <div class="subtitle">Know who you're talking to before you pick up the phone. Tailor your pitch to their world.</div>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-grid class="card-grid">
+    <ion-row>
+      <ion-col size="4">
+        <ion-card style="border-color: rgba(52,211,153,0.4);">
+          <ion-card-content>
+            <div class="card-icon">🧑‍🔧</div>
+            <div class="card-title" style="color: var(--success);">Profile 1: The Solo Pro</div>
+            <div class="card-desc" style="color: #c5cae0; font-size: 13px; line-height: 1.6;">
+              <strong style="color:var(--text);">"Chuck in a Truck"</strong><br>
+              1 person · 10–30 jobs/mo · $50K–$250K/yr<br><br>
+              <strong style="color:var(--text);">Pain:</strong> Missed appointments, manual scheduling & invoicing, unprofessional image, delayed payments<br><br>
+              <strong style="color:var(--success);">Hook:</strong> "Run your business like a pro — even if it's just you."
+            </div>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+      <ion-col size="4">
+        <ion-card style="border-color: rgba(240,180,41,0.4);">
+          <ion-card-content>
+            <div class="card-icon">👥</div>
+            <div class="card-title" style="color: var(--gold);">Profile 2: The Growing Crew</div>
+            <div class="card-desc" style="color: #c5cae0; font-size: 13px; line-height: 1.6;">
+              <strong style="color:var(--text);">Owner + 2–5 employees</strong><br>
+              50–150 jobs/mo · $300K–$1.5M/yr<br><br>
+              <strong style="color:var(--text);">Pain:</strong> Team coordination chaos, jobs falling through cracks, leads slipping away, manual follow-ups<br><br>
+              <strong style="color:var(--gold);">Hook:</strong> "Manage your growing team without the chaos."
+            </div>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+      <ion-col size="4">
+        <ion-card style="border-color: rgba(79,142,247,0.4);">
+          <ion-card-content>
+            <div class="card-icon">🏢</div>
+            <div class="card-title" style="color: var(--accent);">Profile 3: The Powerhouse</div>
+            <div class="card-desc" style="color: #c5cae0; font-size: 13px; line-height: 1.6;">
+              <strong style="color:var(--text);">6+ employees, multiple teams</strong><br>
+              100–200+ jobs/mo · $2M–$5M+/yr<br><br>
+              <strong style="color:var(--text);">Pain:</strong> Multi-team scheduling, disconnected tools, lack of performance visibility<br><br>
+              <strong style="color:var(--accent);">Hook:</strong> "Operate at scale with precision and confidence."
+            </div>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Discovery Questions by Profile</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-list>
+        <ion-item>
+          <ion-label>
+            <strong>For The Solo Pro:</strong> "How are you currently handling bookings — are customers texting you directly? How much time do you spend going back and forth just to confirm a single job?"
+          </ion-label>
+        </ion-item>
+        <ion-item color="warning">
+          <ion-label>
+            <strong>For The Growing Crew:</strong> "With your team — how are you making sure everyone knows what they're working on each day? Are you using group texts, a shared calendar, or something else?"
+          </ion-label>
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

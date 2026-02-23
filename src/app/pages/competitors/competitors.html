@@ -1,37 +1,57 @@
-<div class="page-hero">
-  <div class="chapter-label">Know the Product</div>
-  <h1>Competitive Intel</h1>
-  <div class="subtitle">How Urable stands out from the competition.</div>
-</div>
-<table class="comp-table">
-  <tr>
-    <th>Feature</th>
-    <th class="urable-col">Urable</th>
-    <th>Competitor A</th>
-    <th>Competitor B</th>
-  </tr>
-  <tr>
-    <td>Mobile App</td>
-    <td class="urable-col win">Yes</td>
-    <td>No</td>
-    <td>Yes</td>
-  </tr>
-  <tr>
-    <td>All-in-One</td>
-    <td class="urable-col win">Yes</td>
-    <td>No</td>
-    <td>No</td>
-  </tr>
-  <tr>
-    <td>Automations</td>
-    <td class="urable-col win">Yes</td>
-    <td>Limited</td>
-    <td>No</td>
-  </tr>
-  <tr>
-    <td>Support</td>
-    <td class="urable-col win">24/7</td>
-    <td>Email Only</td>
-    <td>Business Hours</td>
-  </tr>
-</table>
+
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Competitive Intel</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-card class="page-hero">
+    <ion-card-header>
+      <ion-card-title>Competitive Intel</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <div class="subtitle">How Urable stands out from the competition.</div>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Feature Comparison</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-grid class="comp-table">
+        <ion-row>
+          <ion-col><strong>Feature</strong></ion-col>
+          <ion-col color="primary"><strong>Urable</strong></ion-col>
+          <ion-col><strong>Competitor A</strong></ion-col>
+          <ion-col><strong>Competitor B</strong></ion-col>
+        </ion-row>
+        <ion-row>
+          <ion-col>Mobile App</ion-col>
+          <ion-col class="urable-col win">Yes</ion-col>
+          <ion-col>No</ion-col>
+          <ion-col>Yes</ion-col>
+        </ion-row>
+        <ion-row>
+          <ion-col>All-in-One</ion-col>
+          <ion-col class="urable-col win">Yes</ion-col>
+          <ion-col>No</ion-col>
+          <ion-col>No</ion-col>
+        </ion-row>
+        <ion-row>
+          <ion-col>Automations</ion-col>
+          <ion-col class="urable-col win">Yes</ion-col>
+          <ion-col>Limited</ion-col>
+          <ion-col>No</ion-col>
+        </ion-row>
+        <ion-row>
+          <ion-col>Support</ion-col>
+          <ion-col class="urable-col win">24/7</ion-col>
+          <ion-col>Email Only</ion-col>
+          <ion-col>Business Hours</ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-card-content>
+  </ion-card>
+</ion-content>
