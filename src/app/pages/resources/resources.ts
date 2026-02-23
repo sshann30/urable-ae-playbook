@@ -1,10 +1,12 @@
 import { Component } from '@angular/core';
+import { IonicModule } from '@ionic/angular';
 
 @Component({
   selector: 'app-resources',
-  imports: [],
+  standalone: true,
+  imports: [IonicModule],
   templateUrl: './resources.html',
-  styleUrl: './resources.css',
+  styleUrls: ['./resources.css'],
 })
 export class Resources {
 

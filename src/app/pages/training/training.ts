@@ -1,10 +1,12 @@
 import { Component } from '@angular/core';
+import { IonicModule } from '@ionic/angular';
 
 @Component({
   selector: 'app-training',
-  imports: [],
+  standalone: true,
+  imports: [IonicModule],
   templateUrl: './training.html',
-  styleUrl: './training.css',
+  styleUrls: ['./training.css'],
 })
 export class Training {
 

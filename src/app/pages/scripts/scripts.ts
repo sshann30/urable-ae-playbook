@@ -1,10 +1,12 @@
 import { Component } from '@angular/core';
+import { IonicModule } from '@ionic/angular';
 
 @Component({
   selector: 'app-scripts',
-  imports: [],
+  standalone: true,
+  imports: [IonicModule],
   templateUrl: './scripts.html',
-  styleUrl: './scripts.css',
+  styleUrls: ['./scripts.css'],
 })
 export class Scripts {
 

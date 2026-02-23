@@ -1,10 +1,12 @@
 import { Component } from '@angular/core';
+import { IonicModule } from '@ionic/angular';
 
 @Component({
   selector: 'app-product',
-  imports: [],
+  standalone: true,
+  imports: [IonicModule],
   templateUrl: './product.html',
-  styleUrl: './product.css',
+  styleUrls: ['./product.css'],
 })
 export class Product {
 

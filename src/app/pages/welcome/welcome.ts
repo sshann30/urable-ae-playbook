@@ -1,11 +1,13 @@
 
 import { Component } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
+import { IonicModule } from '@ionic/angular';
 
 @Component({
   selector: 'app-welcome',
-  imports: [MatIconModule],
+  standalone: true,
+  imports: [MatIconModule, IonicModule],
   templateUrl: './welcome.html',
-  styleUrl: './welcome.css',
+  styleUrls: ['./welcome.css'],
 })
 export class Welcome {}
