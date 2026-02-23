@@ -1,0 +1,26 @@
+/* Scripts & Talk Tracks Styles */
+.script-block {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px 22px;
+  margin: 18px 0;
+  font-size: 15px;
+  color: var(--text);
+  position: relative;
+}
+.script-block[data-label]::before {
+  content: attr(data-label);
+  position: absolute;
+  top: -14px;
+  left: 18px;
+  background: var(--bg3);
+  color: var(--accent2);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 8px;
+  letter-spacing: 1px;
+}
+.script-block.gold { border-color: var(--gold); }
+.script-block.green { border-color: var(--success); }

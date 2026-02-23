@@ -1,0 +1,56 @@
+<div class="page-hero">
+  <div class="chapter-label">Chapter 1 · Getting Started</div>
+  <h1>Day 1 <em>Onboarding Hub</em></h1>
+  <div class="subtitle">Your complete checklist for getting set up, connected, and ready to represent Urable.</div>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-label"><span>Day 1 Setup Progress</span><span>{{ checkedCount() }} / {{ checklist().length }} complete</span></div>
+  <div class="progress-bar"><div class="progress-fill" [style.width]="progressPercent()"></div></div>
+</div>
+
+<h2>Quick Start — Day 1 Checklist</h2>
+<ul class="checklist" role="list" aria-label="Onboarding checklist">
+  <li *ngFor="let item of checklist(); let i = index" [class.checked]="item.checked" (click)="toggleCheck(i)" role="listitem" [attr.aria-checked]="item.checked" tabindex="0" (keydown.enter)="toggleCheck(i)" (keydown.space)="toggleCheck(i)">
+    <span class="check-box" aria-hidden="true">{{ item.checked ? '✓' : '' }}</span>
+    <span class="check-label">{{ item.label }}</span>
+  </li>
+</ul>
+
+<h2>CRM Pipeline Stages (Salesmate)</h2>
+<div class="phase-timeline">
+  <div class="phase">
+    <div class="phase-dot-col"><div class="phase-dot blue" style="font-size:10px;">NEW</div><div class="phase-line"></div></div>
+    <div class="phase-body">
+      <div class="phase-title">New Lead</div>
+      <div class="phase-subtitle">Inbound from Meta forms or free trial sign-up — round-robin assigned to AEs</div>
+      <div class="phase-items"><span>First touch within 5 minutes (speed-to-lead is critical)</span><span>3×3×3 cadence: 3 days, 3 channels, 3 touches</span></div>
+    </div>
+  </div>
+  <div class="phase">
+    <div class="phase-dot-col"><div class="phase-dot blue" style="font-size:9px;">WORK</div><div class="phase-line"></div></div>
+    <div class="phase-body">
+      <div class="phase-title">Working</div>
+      <div class="phase-subtitle">Active outreach in progress</div>
+      <div class="phase-items"><span>Multi-channel: phone, SMS, email</span><span>Keep all fields clean in Salesmate (owner, source, segment)</span></div>
+    </div>
+  </div>
+  <div class="phase">
+    <div class="phase-dot-col"><div class="phase-dot gold" style="font-size:9px;">DEMO</div><div class="phase-line"></div></div>
+    <div class="phase-body">
+      <div class="phase-title">Demo Scheduled → Demo Completed</div>
+      <div class="phase-subtitle">Confirm, confirm, confirm — show rate is everything</div>
+      <div class="phase-items"><span>Immediately: confirmation phone call + SMS</span><span>Day before: "Looking forward to meeting you" text</span><span>1 hour before: reminder SMS</span><span>No-show at 3–4 min: immediate call/text</span></div>
+    </div>
+  </div>
+  <div class="phase">
+    <div class="phase-dot-col"><div class="phase-dot green" style="font-size:9px;">TRIAL</div><div class="phase-line"></div></div>
+    <div class="phase-body">
+      <div class="phase-title">Trial Active → Closed Won/Lost</div>
+      <div class="phase-subtitle">Drive setup call, activate value, push to paid</div>
+      <div class="phase-items"><span>Day 0: personalized activation email</span><span>Follow full trial nurture cadence (see AE Cadence section)</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="callout alert"><strong>No automated SMS campaigns exist.</strong> All customer communications fall on you. Every text, every follow-up — that's your responsibility.</div>

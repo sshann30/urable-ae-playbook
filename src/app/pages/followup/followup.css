@@ -1,0 +1,21 @@
+/* Follow-Up Page Styles */
+.followup-section {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin: 28px 0;
+  padding: 22px 28px;
+}
+.followup-section h2 {
+  color: var(--accent);
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+.followup-section ul {
+  padding-left: 18px;
+}
+.followup-section li {
+  color: var(--text);
+  font-size: 14px;
+  margin-bottom: 6px;
+}

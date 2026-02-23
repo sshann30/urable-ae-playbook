@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Urable AE Playbook</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --bg2: #111111;
+    --bg3: #1a1a1a;
+    --border: #272727;
+    --accent: #3ddca0;
+    --accent2: #6eeabf;
+    --gold: #6eeabf;
+    --success: #3ddca0;
+    --danger: #ff5c5c;
+    --text: #f0f0f0;
+    --muted: #787878;
+    --sidebar-w: 275px;
+    --header-h: 60px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Sora', sans-serif; background: var(--bg); color: var(--text); display: flex; flex-direction: column; min-height: 100vh; font-size: 15px; line-height: 1.7; }
+
+  /* TOP BAR */
+  #topbar { position: fixed; top: 0; left: 0; right: 0; height: var(--header-h); background: var(--bg2); border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 24px; z-index: 200; gap: 16px; }
+  #topbar .logo { font-family: 'DM Serif Display', serif; font-size: 20px; color: var(--accent); letter-spacing: -0.5px; white-space: nowrap; }
+  #topbar .logo span { color: var(--gold); font-style: italic; }
+  #topbar .tagline { color: var(--muted); font-size: 12px; border-left: 1px solid var(--border); padding-left: 16px; white-space: nowrap; }
+  #topbar .spacer { flex: 1; }
+  #topbar .version { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); background: var(--bg3); border: 1px solid var(--border); padding: 3px 10px; border-radius: 4px; }
+  #search-wrap { position: relative; }
+  #search { background: var(--bg3); border: 1px solid var(--border); color: var(--text); font-family: 'Sora', sans-serif; font-size: 13px; padding: 7px 14px 7px 34px; border-radius: 6px; width: 200px; outline: none; transition: border-color 0.2s, width 0.2s; }
+  #search:focus { border-color: var(--accent); width: 240px; }
+  #search::placeholder { color: var(--muted); }
+  #search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+
+  /* LAYOUT */
+  #layout { display: flex; margin-top: var(--header-h); min-height: calc(100vh - var(--header-h)); }
+
+  /* SIDEBAR */
+  #sidebar { position: fixed; top: var(--header-h); left: 0; width: var(--sidebar-w); height: calc(100vh - var(--header-h)); background: var(--bg2); border-right: 1px solid var(--border); overflow-y: auto; padding: 20px 0 40px; scrollbar-width: thin; scrollbar-color: var(--border) transparent; z-index: 100; }
+  #sidebar::-webkit-scrollbar { width: 4px; }
+  #sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+  .nav-section-label { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); padding: 18px 20px 6px; }
+  .nav-item { display: flex; align-items: center; gap: 10px; padding: 9px 20px; cursor: pointer; border-left: 3px solid transparent; font-size: 13.5px; color: var(--muted); transition: all 0.15s; user-select: none; }
+  .nav-item:hover { color: var(--text); background: var(--bg3); }
+  .nav-item.active { color: var(--accent); border-left-color: var(--accent); background: rgba(61,220,160,0.07); font-weight: 600; }
+  .nav-item .icon { font-size: 15px; width: 18px; text-align: center; flex-shrink: 0; }
+  .nav-badge { margin-left: auto; font-size: 10px; font-family: 'JetBrains Mono', monospace; background: var(--accent); color: #0a0a0a; padding: 1px 7px; border-radius: 20px; font-weight: 600; }
+  .nav-badge.gold { background: var(--gold); color: #000; }
+  .nav-badge.green { background: var(--success); color: #000; }
+
+  /* MAIN */
+  #main { margin-left: var(--sidebar-w); flex: 1; padding: 40px 52px 80px; max-width: 920px; }
+  .page { display: none; }
+  .page.active { display: block; animation: fadeUp 0.3s ease; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* HERO */
+  .page-hero { margin-bottom: 36px; padding-bottom: 28px; border-bottom: 1px solid var(--border); }
+  .page-hero .chapter-label { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+  .page-hero h1 { font-family: 'DM Serif Display', serif; font-size: 38px; font-weight: 400; line-height: 1.15; color: var(--text); letter-spacing: -1px; margin-bottom: 12px; }
+  .page-hero h1 em { color: var(--accent2); font-style: italic; }
+  .page-hero .subtitle { color: var(--muted); font-size: 15px; max-width: 620px; }
+
+  /* TYPOGRAPHY */
+  h2 { font-family: 'DM Serif Display', serif; font-size: 24px; font-weight: 400; color: var(--text); margin: 36px 0 14px; letter-spacing: -0.5px; }
+  h3 { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--accent2); margin: 28px 0 10px; }
+  p { color: #c5cae0; margin-bottom: 14px; }
+  strong { color: var(--text); font-weight: 600; }
+  a { color: var(--accent); }
+
+  /* CARDS */
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin: 20px 0 32px; }
+  .card { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 20px; transition: border-color 0.2s, transform 0.2s; }
+  .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .card .card-icon { font-size: 26px; margin-bottom: 10px; }
+  .card .card-title { font-weight: 700; font-size: 14px; color: var(--text); margin-bottom: 6px; }
+  .card .card-desc { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+  /* STAT ROW */
+  .stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 20px 0 32px; }
+  .stat-box { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 18px; text-align: center; }
+  .stat-box .stat-num { font-family: 'DM Serif Display', serif; font-size: 28px; color: var(--accent); letter-spacing: -1px; }
+  .stat-box .stat-label { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+  /* CHECKLIST */
+  .checklist { list-style: none; margin: 12px 0 28px; }
+  .checklist li { display: flex; align-items: flex-start; gap: 12px; padding: 10px 14px; border-radius: 8px; margin-bottom: 6px; background: var(--bg2); border: 1px solid var(--border); font-size: 14px; color: var(--text); cursor: pointer; transition: background 0.15s; user-select: none; }
+  .checklist li:hover { background: var(--bg3); }
+  .checklist li.checked { opacity: 0.5; }
+  .checklist li.checked .check-label { text-decoration: line-through; color: var(--muted); }
+  .check-box { width: 18px; height: 18px; border: 2px solid var(--border); border-radius: 4px; flex-shrink: 0; margin-top: 2px; display: flex; align-items: center; justify-content: center; font-size: 11px; transition: all 0.15s; }
+  .checklist li.checked .check-box { background: var(--success); border-color: var(--success); color: #000; }
+
+  /* PHASE TIMELINE */
+  .phase-timeline { margin: 20px 0 32px; }
+  .phase { display: flex; gap: 20px; margin-bottom: 24px; }
+  .phase-dot-col { display: flex; flex-direction: column; align-items: center; width: 44px; flex-shrink: 0; }
+  .phase-dot { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px; font-family: 'JetBrains Mono', monospace; flex-shrink: 0; }
+  .phase-dot.blue { background: rgba(61,220,160,0.15); color: var(--accent); border: 2px solid var(--accent); }
+  .phase-dot.gold { background: rgba(110,234,191,0.15); color: var(--gold); border: 2px solid var(--gold); }
+  .phase-dot.green { background: rgba(61,220,160,0.15); color: var(--success); border: 2px solid var(--success); }
+  .phase-dot.purple { background: rgba(167,139,250,0.15); color: #a78bfa; border: 2px solid #a78bfa; }
+  .phase-line { width: 2px; flex: 1; background: var(--border); margin-top: 6px; min-height: 30px; }
+  .phase-body { flex: 1; padding-bottom: 20px; }
+  .phase-title { font-weight: 700; font-size: 15px; color: var(--text); margin-bottom: 3px; }
+  .phase-subtitle { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+  .phase-items { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; font-size: 13.5px; color: #c5cae0; line-height: 2; }
+  .phase-items span { display: block; }
+  .phase-items span::before { content: "→ "; color: var(--muted); }
+
+  /* SCRIPT BOX */
+  .script-block { background: var(--bg2); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 8px; padding: 18px 20px; margin: 14px 0 22px; font-size: 14px; line-height: 1.8; color: #d0d4eb; position: relative; }
+  .script-block::before { content: attr(data-label); font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 8px; }
+  .script-block.gold { border-left-color: var(--gold); }
+  .script-block.gold::before { color: var(--gold); }
+  .script-block.green { border-left-color: var(--success); }
+  .script-block.green::before { color: var(--success); }
+  .script-block.purple { border-left-color: #a78bfa; }
+  .script-block.purple::before { color: #a78bfa; }
+
+  /* OBJECTION TABLE */
+  .obj-table { width: 100%; margin: 16px 0 28px; border-collapse: collapse; }
+  .obj-table th { text-align: left; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); padding: 8px 16px; border-bottom: 1px solid var(--border); }
+  .obj-table td { padding: 14px 16px; vertical-align: top; font-size: 13.5px; color: #c5cae0; border-bottom: 1px solid var(--border); }
+  .obj-table tr:hover td { background: var(--bg3); }
+  .obj-tag { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; margin-bottom: 4px; }
+  .obj-tag.price { background: rgba(248,113,113,0.15); color: var(--danger); border: 1px solid rgba(248,113,113,0.3); }
+  .obj-tag.timing { background: rgba(110,234,191,0.15); color: var(--gold); border: 1px solid rgba(110,234,191,0.3); }
+  .obj-tag.product { background: rgba(61,220,160,0.15); color: var(--accent); border: 1px solid rgba(61,220,160,0.3); }
+  .obj-tag.competitor { background: rgba(126,200,227,0.15); color: var(--accent2); border: 1px solid rgba(126,200,227,0.3); }
+
+  /* COMP TABLE */
+  .comp-table { width: 100%; margin: 16px 0 28px; border-collapse: collapse; }
+  .comp-table th { padding: 12px 16px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; background: var(--bg2); border: 1px solid var(--border); }
+  .comp-table th.urable-col { color: var(--accent); }
+  .comp-table td { padding: 12px 16px; font-size: 13px; border: 1px solid var(--border); color: #c5cae0; vertical-align: top; }
+  .comp-table td.urable-col { background: rgba(61,220,160,0.05); }
+  .win { color: var(--success); } .lose { color: var(--danger); } .neutral { color: var(--muted); }
+
+  /* CALLOUTS */
+  .callout { background: var(--bg2); border: 1px solid var(--border); border-left: 4px solid var(--gold); border-radius: 8px; padding: 14px 18px; margin: 14px 0 22px; font-size: 13.5px; color: #c5cae0; }
+  .callout::before { content: "💡 Pro Tip"; display: block; font-weight: 700; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+  .callout.warning { border-left-color: var(--danger); }
+  .callout.warning::before { content: "⚠️ Watch Out"; color: var(--danger); }
+  .callout.info { border-left-color: var(--accent2); }
+  .callout.info::before { content: "ℹ️ Note"; color: var(--accent2); }
+  .callout.alert { border-left-color: #f87171; background: rgba(248,113,113,0.06); }
+  .callout.alert::before { content: "🔴 Important"; color: var(--danger); }
+
+  /* DEMO STEPS */
+  .demo-steps { margin: 16px 0 28px; }
+  .demo-step { display: flex; gap: 16px; margin-bottom: 18px; }
+  .demo-step-num { width: 32px; height: 32px; border-radius: 50%; background: var(--bg3); border: 2px solid var(--accent); color: var(--accent); font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-family: 'JetBrains Mono', monospace; }
+  .demo-step-body .step-title { font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .demo-step-body .step-detail { font-size: 13.5px; color: #c5cae0; }
+
+  /* PROGRESS */
+  .progress-wrap { margin: 16px 0 28px; }
+  .progress-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .progress-bar { height: 6px; background: var(--bg3); border-radius: 3px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 3px; transition: width 0.3s; }
+
+  /* WELCOME BANNER */
+  .welcome-banner { background: linear-gradient(135deg, rgba(61,220,160,0.12), rgba(126,200,227,0.06)); border: 1px solid rgba(61,220,160,0.3); border-radius: 14px; padding: 32px; margin-bottom: 32px; position: relative; overflow: hidden; }
+  .welcome-banner::before { content: ''; position: absolute; top: -40px; right: -40px; width: 200px; height: 200px; background: radial-gradient(circle, rgba(61,220,160,0.12), transparent 70%); pointer-events: none; }
+  .quick-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
+  .quick-link { background: var(--bg3); border: 1px solid var(--border); border-radius: 8px; padding: 14px; cursor: pointer; transition: all 0.15s; text-align: center; }
+  .quick-link:hover { border-color: var(--accent); background: rgba(61,220,160,0.08); }
+  .quick-link .ql-icon { font-size: 22px; margin-bottom: 6px; }
+  .quick-link .ql-label { font-size: 12px; font-weight: 600; color: var(--text); }
+
+  /* PLAN FEATURE TABLE */
+  .plan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 16px 0 28px; }
+  .plan-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 20px; }
+  .plan-card.featured { border-color: var(--accent); }
+  .plan-name { font-weight: 800; font-size: 16px; color: var(--text); margin-bottom: 4px; }
+  .plan-name.pro { color: var(--gold); }
+  .plan-name.enterprise { color: var(--accent); }
+  .plan-name.express { color: var(--success); }
+  .plan-feature-list { list-style: none; margin-top: 12px; }
+  .plan-feature-list li { font-size: 12.5px; color: var(--muted); padding: 4px 0; border-bottom: 1px solid var(--border); line-height: 1.5; }
+  .plan-feature-list li::before { content: "✓ "; color: var(--success); }
+
+  /* CADENCE STAGE */
+  .cadence-stage { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin-bottom: 16px; }
+  .cadence-header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .cadence-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; background: var(--bg3); border: 1px solid var(--border); color: var(--muted); padding: 3px 10px; border-radius: 4px; }
+  .cadence-title { font-weight: 700; color: var(--text); font-size: 15px; }
+  .cadence-goal { font-size: 12px; color: var(--accent); margin-left: auto; font-weight: 600; }
+  .cadence-items { font-size: 13.5px; color: #c5cae0; line-height: 2; }
+  .cadence-items span { display: block; }
+  .cadence-items span::before { content: "→ "; color: var(--muted); }
+
+  /* CONTACT CARDS */
+  .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 16px 0 28px; }
+  .contact-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 20px; }
+  .contact-role { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+  .contact-name { font-weight: 700; font-size: 15px; color: var(--text); margin-bottom: 4px; }
+  .contact-title { font-size: 12px; color: var(--muted); }
+  .contact-email { font-size: 12px; color: var(--accent2); margin-top: 6px; }
+
+  @media (max-width: 768px) {
+    #sidebar { display: none; }
+    #main { margin-left: 0; padding: 24px 20px 60px; }
+    .stat-row, .plan-grid, .contact-grid, .quick-links { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header id="topbar">
+  <div class="logo">Urable <span>Playbook</span></div>
+  <div class="tagline">Account Executive Onboarding & Reference · v3.1</div>
+  <div class="spacer"></div>
+  <div id="search-wrap">
+    <span id="search-icon">🔍</span>
+    <input id="search" type="text" placeholder="Search playbook…" oninput="highlightNav(this.value)">
+  </div>
+  <div class="version">Owner: Ryan Buttenbaum</div>
+</header>
+
+<div id="layout">
+
+<!-- ═══ SIDEBAR ═══ -->
+<nav id="sidebar">
+  <div class="nav-section-label">Getting Started</div>
+  <div class="nav-item active" data-page="welcome" onclick="showPage('welcome',this)"><span class="icon">🏠</span> Welcome</div>
+  <div class="nav-item" data-page="onboarding" onclick="showPage('onboarding',this)"><span class="icon">📋</span> Onboarding Hub <span class="nav-badge gold">Day 1</span></div>
+  <div class="nav-item" data-page="training" onclick="showPage('training',this)"><span class="icon">🎓</span> Training Schedule</div>
+
+  <div class="nav-section-label">Know the Product</div>
+  <div class="nav-item" data-page="product" onclick="showPage('product',this)"><span class="icon">⚙️</span> Product Overview</div>
+  <div class="nav-item" data-page="plans" onclick="showPage('plans',this)"><span class="icon">💳</span> Plans & Pricing</div>
+  <div class="nav-item" data-page="customers" onclick="showPage('customers',this)"><span class="icon">👥</span> Customer Profiles</div>
+  <div class="nav-item" data-page="funnel" onclick="showPage('funnel',this)"><span class="icon">📊</span> Sales Funnel</div>
+  <div class="nav-item" data-page="competitors" onclick="showPage('competitors',this)"><span class="icon">⚔️</span> Competitive Intel</div>
+
+  <div class="nav-section-label">Selling Urable</div>
+  <div class="nav-item" data-page="scripts" onclick="showPage('scripts',this)"><span class="icon">🎙️</span> Scripts & Talk Tracks</div>
+  <div class="nav-item" data-page="demo" onclick="showPage('demo',this)"><span class="icon">🖥️</span> Demo Guide</div>
+  <div class="nav-item" data-page="objections" onclick="showPage('objections',this)"><span class="icon">🛡️</span> Objection Handling</div>
+  <div class="nav-item" data-page="cadence" onclick="showPage('cadence',this)"><span class="icon">📅</span> AE Cadence by Stage</div>
+
+  <div class="nav-section-label">Follow-Up & Close</div>
+  <div class="nav-item" data-page="followup" onclick="showPage('followup',this)"><span class="icon">📧</span> Follow-Up Templates</div>
+  <div class="nav-item" data-page="resources" onclick="showPage('resources',this)"><span class="icon">🔗</span> Contacts & Resources</div>
+</nav>
+
+<!-- ═══ MAIN ═══ -->
+<main id="main">
+
+<!-- ─── WELCOME ─── -->
+<div class="page active" id="page-welcome">
+  <div class="page-hero">
+    <div class="chapter-label">Welcome</div>
+    <h1>You're now part of<br><em>the Urable team.</em></h1>
+    <div class="subtitle">This playbook is your single source of truth — from Day 1 through your first close and beyond. Keep it open as a pinned tab.</div>
+  </div>
+
+  <div class="welcome-banner">
+    <h2 style="margin-top:0; font-size:22px;">A Note from Ryan Buttenbaum</h2>
+    <p style="color:#c5cae0;">"The most important thing I want you to know about Urable and our team is that we are all here to help one another make Urable a success. There are no stupid questions on this team, and everyone is very approachable. Whenever something is unclear, please just ask me, Kris Abens, or Taylor Mulligan. You are immediately a valued member of this high-functioning team, and are now a part of our rapid growth."</p>
+    <p style="color: var(--muted); font-size: 13px;">— Ryan Buttenbaum, Director of Sales & Marketing</p>
+    <div class="quick-links">
+      <div class="quick-link" onclick="showPage('onboarding')"><div class="ql-icon">📋</div><div class="ql-label">Day 1 Checklist</div></div>
+      <div class="quick-link" onclick="showPage('training')"><div class="ql-icon">🎓</div><div class="ql-label">Training Schedule</div></div>
+      <div class="quick-link" onclick="showPage('scripts')"><div class="ql-icon">🎙️</div><div class="ql-label">Call Scripts</div></div>
+      <div class="quick-link" onclick="showPage('demo')"><div class="ql-icon">🖥️</div><div class="ql-label">Demo Guide</div></div>
+      <div class="quick-link" onclick="showPage('objections')"><div class="ql-icon">🛡️</div><div class="ql-label">Objections</div></div>
+      <div class="quick-link" onclick="showPage('cadence')"><div class="ql-icon">📅</div><div class="ql-label">AE Cadence</div></div>
+    </div>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-box"><div class="stat-num">400+</div><div class="stat-label">5-Star Reviews</div></div>
+    <div class="stat-box"><div class="stat-num">4 wks</div><div class="stat-label">Ramp to Independence</div></div>
+    <div class="stat-box"><div class="stat-num">60–70%</div><div class="stat-label">Target Demo → Paid</div></div>
+    <div class="stat-box"><div class="stat-num">&lt;5 min</div><div class="stat-label">Speed-to-Lead Goal</div></div>
+  </div>
+
+  <h2>Ramp at a Glance</h2>
+  <div class="phase-timeline">
+    <div class="phase">
+      <div class="phase-dot-col"><div class="phase-dot blue">W1</div><div class="phase-line"></div></div>
+      <div class="phase-body">
+        <div class="phase-title">Week 1 — Foundations</div>
+        <div class="phase-subtitle">Product map, personas, pain-to-feature mapping, feature-benefit-impact statements</div>
+        <div class="phase-items"><span>Product deep dive via Urable to Onboard presentation (Slides 1–136)</span><span>Day 1 system setup: Google, Microsoft 365, Workday, Discord</span><span>Attend Day 1 Training Call with Taylor Mulligan</span><span>Connect with Ryan Buttenbaum</span><span>Explore Urable website and app</span></div>
+      </div>
+    </div>
+    <div class="phase">
+      <div class="phase-dot-col"><div class="phase-dot gold">W2</div><div class="phase-line"></div></div>
+      <div class="phase-body">
+        <div class="phase-title">Week 2 — Demo Mechanics + Dev Account</div>
+        <div class="phase-subtitle">Agenda control, discovery, proof, trial conversion</div>
+        <div class="phase-items"><span>Build your dev account at dev-app.urable.com</span><span>Platform deep dives: 1–2 modules per day</span><span>Shadow 2–3 live demos, take detailed notes</span><span>Deliver 15-min partial demo: intro + home screen (graded by Ryan)</span></div>
+      </div>
+    </div>
+    <div class="phase">
+      <div class="phase-dot-col"><div class="phase-dot green">W3</div><div class="phase-line"></div></div>
+      <div class="phase-body">
+        <div class="phase-title">Week 3 — Live Exposure + Full Demo Reps</div>
+        <div class="phase-subtitle">3 practice demos + 3 shadowed; pass Demo Cert #1</div>
+        <div class="phase-items"><span>Run full-length practice demos with Ryan as "prospect" daily</span><span>Run opening & discovery on real demos (Ryan handles the rest)</span><span>Immediate post-demo debrief (10–15 min) after each call</span><span>Deliver 30-min end-to-end mock demo hitting 80% of script requirements</span></div>
+      </div>
+    </div>
+    <div class="phase">
+      <div class="phase-dot-col"><div class="phase-dot purple">W4</div></div>
+      <div class="phase-body">
+        <div class="phase-title">Week 4 — Live Certification & Independence</div>
+        <div class="phase-subtitle">5 live demos w/ Ryan shadow; Certification #2</div>
+        <div class="phase-items"><span>2–3 supervised live demos (Ryan shadows silently)</span><span>Peer-to-peer "objection battle" drills</span><span>Pass Demo Certification: graded on intro, discovery, storytelling, feature tie-back, closing</span><span>Begin running independently scheduled demos</span></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>Where to Ask for Help</h2>
+  <div class="contact-grid">
+    <div class="contact-card"><div class="contact-role">Sales</div><div class="contact-name">Ryan Buttenbaum</div><div class="contact-title">Director of Sales & Marketing</div></div>
+    <div class="contact-card"><div class="contact-role">Onboarding / CX</div><div class="contact-name">Taylor Mulligan</div><div class="contact-title">Director of Customer Experience</div><div class="contact-email">taylor@urable.com</div></div>
+    <div class="contact-card"><div class="contact-role">Technical</div><div class="contact-name">Kris Abens</div><div class="contact-title">Head of Operations</div></div>
+  </div>
+  <div class="callout info">Primary help channel: <strong>#sales-team Discord</strong>. No stupid questions — ask early and often.</div>
+</div>
+
+<!-- ─── ONBOARDING HUB ─── -->
+<div class="page" id="page-onboarding">
+  <div class="page-hero">
+    <div class="chapter-label">Chapter 1 · Getting Started</div>
+    <h1>Day 1 <em>Onboarding Hub</em></h1>
+    <div class="subtitle">Your complete checklist for getting set up, connected, and ready to represent Urable.</div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Day 1 Setup Progress</span><span id="check-progress">0 / 0 complete</span></div>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+  </div>
+
+  <h2>Quick Start — Day 1 Checklist</h2>
+  <ul class="checklist" id="checklist-d1">
+    <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span class="check-label">Set up Google Account</span></li>
+    <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span class="check-label">Set up Fullsteam Microsoft 365 Account</span></li>
+    <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span class="check-label">Set up Workday</span></li>
+    <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span class="check-label">Set up Discord — join #sales-team channel</span></li>
+    <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span class="check-label">Attend Fullsteam HR Onboarding Call</span></li>
+    <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span class="check-label">Attend Urable Day 1 Training Call with Taylor Mulligan (taylor@urable.com)</span></li>
+    <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span class="check-label">Connect with Ryan Buttenbaum at designated time</span></li>
+    <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span class="check-label">Create dev account at dev-app.urable.com (use your Urable email)</span></li>
+    <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span class="check-label">Log in to Salesmate CRM — confirm access and review pipeline stages</span></li>
+    <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span class="check-label">Explore urable.com — note what questions come up</span></li>
+    <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span class="check-label">Read through this entire playbook (start to finish)</span></li>
+  </ul>
+
+  <h2>CRM Pipeline Stages (Salesmate)</h2>
+  <div class="phase-timeline">
+    <div class="phase"><div class="phase-dot-col"><div class="phase-dot blue" style="font-size:10px;">NEW</div><div class="phase-line"></div></div><div class="phase-body"><div class="phase-title">New Lead</div><div class="phase-subtitle">Inbound from Meta forms or free trial sign-up — round-robin assigned to AEs</div><div class="phase-items"><span>First touch within 5 minutes (speed-to-lead is critical)</span><span>3×3×3 cadence: 3 days, 3 channels, 3 touches</span></div></div></div>
+    <div class="phase"><div class="phase-dot-col"><div class="phase-dot blue" style="font-size:9px;">WORK</div><div class="phase-line"></div></div><div class="phase-body"><div class="phase-title">Working</div><div class="phase-subtitle">Active outreach in progress</div><div class="phase-items"><span>Multi-channel: phone, SMS, email</span><span>Keep all fields clean in Salesmate (owner, source, segment)</span></div></div></div>
+    <div class="phase"><div class="phase-dot-col"><div class="phase-dot gold" style="font-size:9px;">DEMO</div><div class="phase-line"></div></div><div class="phase-body"><div class="phase-title">Demo Scheduled → Demo Completed</div><div class="phase-subtitle">Confirm, confirm, confirm — show rate is everything</div><div class="phase-items"><span>Immediately: confirmation phone call + SMS</span><span>Day before: "Looking forward to meeting you" text</span><span>1 hour before: reminder SMS</span><span>No-show at 3–4 min: immediate call/text</span></div></div></div>
+    <div class="phase"><div class="phase-dot-col"><div class="phase-dot green" style="font-size:9px;">TRIAL</div><div class="phase-line"></div></div><div class="phase-body"><div class="phase-title">Trial Active → Closed Won/Lost</div><div class="phase-subtitle">Drive setup call, activate value, push to paid</div><div class="phase-items"><span>Day 0: personalized activation email</span><span>Follow full trial nurture cadence (see AE Cadence section)</span></div></div></div>
+  </div>
+
+  <div class="callout alert"><strong>No automated SMS campaigns exist.</strong> All customer communications fall on you. Every text, every follow-up — that's your responsibility.</div>
+</div>
+
+<!-- ─── TRAINING SCHEDULE ─── -->
+<div class="page" id="page-training">
+  <div class="page-hero">
+    <div class="chapter-label">Chapter 1b · Getting Started</div>
+    <h1>4-Week <em>Training Schedule</em></h1>
+    <div class="subtitle">Your structured path from zero to independently running live demos. Expected launch time: 4 weeks from hire date.</div>
+  </div>
+
+  <div class="callout info">Primary resource throughout training: <strong>Urable to Onboard presentation</strong> (linked in your resources). Use it alongside this schedule.</div>
+
+  <h2>Week 1 — Foundations & Micro-Practice</h2>
+  <div class="phase-items" style="border-radius:8px; border:1px solid var(--border); padding:16px; margin-bottom:16px;">
+    <span><strong style="color:var(--text)">Mon–Tue:</strong> Orientation, value prop immersion, competitor positioning</span>
+    <span><strong style="color:var(--text)">Wed–Thu:</strong> Platform basics (Slides 1–136) + daily micro-demo practice (just the intro & discovery)</span>
+    <span><strong style="color:var(--text)">Fri:</strong> Record a 5-min "intro pitch" video → send to Ryan for review</span>
+    <span><strong style="color:var(--gold)">Goal:</strong> Deliver a compelling intro/discovery without notes by end of week</span>
+  </div>
+
+  <h3>Week 1 Daily Breakdown</h3>
+  <div class="script-block" data-label="Tuesday">Slides 1–60 · Internal Processes + Industry Terminology. Review meeting with Taylor. Explore urable.com — what do you notice? What questions come up?</div>
+  <div class="script-block" data-label="Wednesday">Slides 61–102 · Getting Started + Home Screen Components & Events. Review meeting with Taylor.</div>
+  <div class="script-block" data-label="Thursday">Slides 103–155 · Calendar, Quotes/Jobs & Proposals. Review with Taylor. Watch Demo Training Part 1: Introduction & Home Screen.</div>
+  <div class="script-block" data-label="Friday">Slides 156–197 · Customers, Orders, Payments & Subscriptions. Review with Taylor. Complete Urable Team Quiz + Home Screen Quiz.</div>
+
+  <h2>Week 2 — Product Deep Dives + Partial Demos</h2>
+  <div class="phase-items" style="border-radius:8px; border:1px solid var(--border); padding:16px; margin-bottom:16px;">
+    <span><strong style="color:var(--text)">Mornings:</strong> Technical walkthroughs of 1–2 core modules per day (Slides 137–239)</span>
+    <span><strong style="color:var(--text)">Afternoons:</strong> Record and send Ryan just that section of the demo — he'll provide feedback</span>
+    <span><strong style="color:var(--text)">Shadowing:</strong> Sit in on 2–3 live demos, take detailed notes</span>
+    <span><strong style="color:var(--text)">Dev account work:</strong> Build out your dev account (see checklist below)</span>
+    <span><strong style="color:var(--gold)">Goal:</strong> Internalize flow while speaking to value, not features. Complete Integrations Quiz.</span>
+  </div>
+  <ul class="checklist" id="checklist-w2">
+    <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span class="check-label">Dev account: choose business name, branding color, logo</span></li>
+    <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span class="check-label">Create at least 1 employee per role, 3+ resources</span></li>
+    <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span class="check-label">Subscribe to Enterprise annual plan (fake CC info provided)</span></li>
+    <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span class="check-label">Create 5 service categories with 2–3 products each</span></li>
+    <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span class="check-label">Create 10 customers, at least 1 vehicle per customer</span></li>
+    <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span class="check-label">Create a quote, a job, a repeating job, and a proposal</span></li>
+    <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span class="check-label">Connect to Stripe, create 3+ custom calendar colors</span></li>
+    <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span class="check-label">Complete Integrations Quiz</span></li>
+  </ul>
+
+  <h2>Week 3 — Virtual Shop + Full Demo Reps</h2>
+  <div class="phase-items" style="border-radius:8px; border:1px solid var(--border); padding:16px; margin-bottom:16px;">
+    <span><strong style="color:var(--text)">Focus:</strong> Side menu, Urable subscriptions, building Virtual Shop in dev account</span>
+    <span><strong style="color:var(--text)">Slides:</strong> 308–418 · Workflows, Coupons, eGift Cards, Analytics, Subscriptions</span>
+    <span><strong style="color:var(--text)">Daily:</strong> Run full-length practice demos with Ryan as "prospect"</span>
+    <span><strong style="color:var(--text)">Live Calls:</strong> Run opening + discovery on real demos (Ryan handles rest)</span>
+    <span><strong style="color:var(--gold)">Goal:</strong> Complete Side Menu, Preferences, and Subscription Plans quizzes. Deliver 30-min mock demo at 80% script requirements.</span>
+  </div>
+
+  <h2>Week 4 — Live Demo Certification</h2>
+  <ul class="checklist" id="checklist-w4">
+    <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span class="check-label">Watch all 5 Demo Training videos + complete all 5 quizzes</span></li>
+    <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span class="check-label">Deliver 2–3 supervised live demos (Ryan shadows silently)</span></li>
+    <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span class="check-label">Complete "objection battle" peer drills with Ryan</span></li>
+    <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span class="check-label">Pass Demo Certification — graded on intro, discovery, storytelling, feature tie-back, closing</span></li>
+    <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span class="check-label">Begin running independently scheduled demos</span></li>
+  </ul>
+
+  <div class="callout">Mini Lesson Sessions will be sporadically scheduled by Taylor after Week 4 to expand your knowledge of the hundreds of Urable functions over time.</div>
+</div>
+
+<!-- ─── PRODUCT OVERVIEW ─── -->
+<div class="page" id="page-product">
+  <div class="page-hero">
+    <div class="chapter-label">Chapter 2 · Know the Product</div>
+    <h1>Urable <em>Product Overview</em></h1>
+    <div class="subtitle">Everything you need to speak confidently about what Urable does and why it matters to your prospects.</div>
+  </div>
+
+  <h2>The Core Value Proposition</h2>
+  <div class="script-block" data-label="Elevator Pitch">
+    "Urable is the all-in-one business management platform built specifically for automotive and field service businesses. Instead of juggling spreadsheets, texts, and multiple apps, everything lives in one place — quoting, scheduling, payments, routing, and customer communication. Our customers don't just buy software — they buy back time."
+  </div>
+
+  <h2>The 9 Core Features</h2>
+  <div class="card-grid">
+    <div class="card"><div class="card-icon">📄</div><div class="card-title">Quoting & Invoicing</div><div class="card-desc">Fully branded, professional quotes and invoices. Customizable categories, services, and price points per job.</div></div>
+    <div class="card"><div class="card-icon">📱</div><div class="card-title">Automated Messaging</div><div class="card-desc">Auto-send reminders, "on my way" messages, review requests, and follow-ups. Set once, runs forever.</div></div>
+    <div class="card"><div class="card-icon">💳</div><div class="card-title">Payment Processing (UrPay)</div><div class="card-desc">Contactless & in-person payments, deposits, full payments, subscriptions, financing, and built-in tipping.</div></div>
+    <div class="card"><div class="card-icon">🗺️</div><div class="card-title">Mapping & Routing</div><div class="card-desc">Optimized routes for mobile teams. Assign technicians and manage stops in real time.</div></div>
+    <div class="card"><div class="card-icon">🛍️</div><div class="card-title">Virtual Shop (Online Booking)</div><div class="card-desc">24/7 automated sales tool — quotes, scheduling, deposit collection. Fully branded, fully automated.</div></div>
+    <div class="card"><div class="card-icon">⚡</div><div class="card-title">Automated Workflows</div><div class="card-desc">Automate scheduling, deposit collection, follow-ups, and more. Deliver a consistent customer experience every time.</div></div>
+    <div class="card"><div class="card-icon">💰</div><div class="card-title">Employee Earnings</div><div class="card-desc">Clock-in/out, hourly wages, commissions, tips — all tracked. No per-employee charge — scale freely.</div></div>
+    <div class="card"><div class="card-icon">📋</div><div class="card-title">Line Item Scheduling</div><div class="card-desc">Break complex jobs into tasks, assign to employees, track with color-coded calendar views.</div></div>
+    <div class="card"><div class="card-icon">📸</div><div class="card-title">Photo & Video Inspections</div><div class="card-desc">Document vehicle condition before work. Saves directly to the job — protects the shop from liability.</div></div>
+  </div>
+
+  <h2>The Virtual Shop — Your Hero Feature</h2>
+  <div class="script-block" data-label="Virtual Shop Pitch" class="gold">
+    "How do customers currently reach out when they want a quote — DM, text, call? How much time do you spend going back and forth just to book one job? That manual juggling is costing you money.<br><br>
+    The Virtual Shop acts like your 24/7 sales rep — quoting, scheduling, collecting deposits — all without any additional effort on your part. It's fully branded and ready even when you're not.<br><br>
+    Think about it: booking just 2 more jobs per week adds roughly $20K/year. Every day without it, you're potentially leaving money on the table."
+  </div>
+
+  <h2>Key Points to Drive Home</h2>
+  <div class="script-block" data-label="Top Differentiators">
+    <strong>Built for their industry.</strong> Generic CRMs weren't designed for a detailer or tinter — Urable was.<br><br>
+    <strong>Mobile-first.</strong> Works beautifully on iOS and Android — owners and techs run jobs from their phones.<br><br>
+    <strong>No per-employee pricing.</strong> Scale your team without watching the bill grow.<br><br>
+    <strong>All-in-one.</strong> No more 5 different apps for booking, invoicing, messaging, and payments.<br><br>
+    <strong>Affordable & transparent.</strong> What you see on the pricing page is what you get — no gotcha pricing.
+  </div>
+</div>
+
+<!-- ─── PLANS ─── -->
+<div class="page" id="page-plans">
+  <div class="page-hero">
+    <div class="chapter-label">Chapter 2b · Know the Product</div>
+    <h1>Plans <em>& Pricing</em></h1>
+    <div class="subtitle">Know these cold — prospects will ask. Always check urable.com/pricing for the most current information.</div>
+  </div>
+
+  <div class="callout info">Current pricing is at <a href="https://urable.com/pricing" target="_blank">urable.com/pricing</a>. Free trials start on the <strong>Enterprise plan</strong> — full access to everything.</div>
+
+  <div class="plan-grid">
+    <div class="plan-card">
+      <div class="plan-name express">Express</div>
+      <p style="font-size:12px; color:var(--muted); margin:4px 0 12px;">Great for solo operators getting started</p>
+      <ul class="plan-feature-list">
+        <li>Short-term reminders (scheduled, reminder, completed, review)</li>
+        <li>On my way message with ETA</li>
+        <li>Inspection photos</li>
+        <li>Approvals & PDF generation</li>
+        <li>Document uploading & storage</li>
+        <li>Mapping & Routing</li>
+        <li>Up to 5 employees</li>
+        <li>Employee time tracking</li>
+        <li>Profit analysis & reporting</li>
+        <li>Automated sales tax</li>
+        <li>Data export</li>
+      </ul>
+    </div>
+    <div class="plan-card featured">
+      <div class="plan-name pro">Pro ⭐ Most Popular</div>
+      <p style="font-size:12px; color:var(--muted); margin:4px 0 12px;">Best for growing businesses with teams</p>
+      <ul class="plan-feature-list">
+        <li>Everything in Express, plus:</li>
+        <li>Long-term reminders</li>
+        <li>Virtual Shop (online booking)</li>
+        <li>Urable Marketplace</li>
+        <li>Unlimited users</li>
+        <li>CarFax Integration</li>
+        <li>QuickBooks integration</li>
+        <li>Zapier integration</li>
+        <li>SiriusXM integration</li>
+        <li>Proposals</li>
+        <li>Shipping label generation & tracking</li>
+        <li>Line Item time tracking</li>
+        <li>Commission tracking</li>
+        <li>FB private user group membership</li>
+      </ul>
+    </div>
+    <div class="plan-card">
+      <div class="plan-name enterprise">Enterprise</div>
+      <p style="font-size:12px; color:var(--muted); margin:4px 0 12px;">For high-volume & complex operations</p>
+      <ul class="plan-feature-list">
+        <li>Everything in Pro, plus:</li>
+        <li>Workflows (full automation)</li>
+        <li>Subscriptions</li>
+        <li>Video Inspections</li>
+        <li>Automated follow-ups</li>
+        <li>Line Item Scheduling</li>
+        <li>Ability to send SMS & email campaigns</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Positioning Plans in a Sales Call</h2>
+  <div class="script-block" data-label="How to Recommend a Plan">
+    "The free trial gives you full Enterprise access so you can explore everything. Most of our customers land on Pro — it covers 90% of what growing businesses need, including the Virtual Shop which is a game-changer. If you're running a complex PPF or multi-crew operation, Enterprise is worth it for the workflow automation and video inspections alone."
+  </div>
+
+  <h2>UrPay vs. Stripe/Square Talk Track</h2>
+  <div class="script-block" data-label="UrPay Positioning" class="gold">
+    "UrPay is our integrated payment solution — and honestly, it's one of the things that makes Urable really sticky. When payments are built into the same system as your jobs, invoices, and customer records, everything reconciles automatically. No more exporting data between apps. Plus, our support team can actually help you if something goes wrong — you're not calling a generic payment hotline."
+  </div>
+</div>
+
+<!-- ─── CUSTOMER PROFILES ─── -->
+<div class="page" id="page-customers">
+  <div class="page-hero">
+    <div class="chapter-label">Chapter 2c · Know the Product</div>
+    <h1>Customer <em>Profiles</em></h1>
+    <div class="subtitle">Know who you're talking to before you pick up the phone. Tailor your pitch to their world.</div>
+  </div>
+
+  <div class="card-grid" style="grid-template-columns: repeat(3, 1fr);">
+    <div class="card" style="border-color: rgba(52,211,153,0.4);">
+      <div class="card-icon">🧍</div>
+      <div class="card-title" style="color: var(--success);">Profile 1: The Solo Pro</div>
+      <div class="card-desc" style="color: #c5cae0; font-size: 13px; line-height: 1.6;">
+        <strong style="color:var(--text);">"Chuck in a Truck"</strong><br>
+        1 person · 10–30 jobs/mo · $50K–$250K/yr<br><br>
+        <strong style="color:var(--text);">Pain:</strong> Missed appointments, manual scheduling & invoicing, unprofessional image, delayed payments<br><br>
+        <strong style="color:var(--success);">Hook:</strong> "Run your business like a pro — even if it's just you."
+      </div>
+    </div>
+    <div class="card" style="border-color: rgba(240,180,41,0.4);">
+      <div class="card-icon">👥</div>
+      <div class="card-title" style="color: var(--gold);">Profile 2: The Growing Crew</div>
+      <div class="card-desc" style="color: #c5cae0; font-size: 13px; line-height: 1.6;">
+        <strong style="color:var(--text);">Owner + 2–5 employees</strong><br>
+        50–150 jobs/mo · $300K–$1.5M/yr<br><br>
+        <strong style="color:var(--text);">Pain:</strong> Team coordination chaos, jobs falling through cracks, leads slipping away, manual follow-ups<br><br>
+        <strong style="color:var(--gold);">Hook:</strong> "Manage your growing team without the chaos."
+      </div>
+    </div>
+    <div class="card" style="border-color: rgba(79,142,247,0.4);">
+      <div class="card-icon">🏢</div>
+      <div class="card-title" style="color: var(--accent);">Profile 3: The Powerhouse</div>
+      <div class="card-desc" style="color: #c5cae0; font-size: 13px; line-height: 1.6;">
+        <strong style="color:var(--text);">6+ employees, multiple teams</strong><br>
+        100–200+ jobs/mo · $2M–$5M+/yr<br><br>
+        <strong style="color:var(--text);">Pain:</strong> Multi-team scheduling, disconnected tools, lack of performance visibility<br><br>
+        <strong style="color:var(--accent);">Hook:</strong> "Operate at scale with precision and confidence."
+      </div>
+    </div>
+  </div>
+
+  <h2>Discovery Questions by Profile</h2>
+  <h3>For The Solo Pro</h3>
+  <div class="script-block" data-label="Discovery">
+    "How are you currently handling bookings — are customers texting you directly? How much time do you spend going back and forth just to confirm a single job?"
+  </div>
+  <h3>For The Growing Crew</h3>
+  <div class="script-block" data-label="Discovery" class="gold">
+    "With your team — how are you making sure everyone knows what they're working on each day? Are you using group texts, a shared calendar, or something else?"
+  </div>
+  <h3>For The Powerhouse</h3>
+  <div class="script-block" data-label="Discovery" class="green">
+    "At your volume, how are you tracking performance across teams? Do you have visibility into which jobs are most profitable, or is that a manual process?"
+  </div>
+</div>
+
+<!-- ─── SALES FUNNEL ─── -->
+<div class="page" id="page-funnel">
+  <div class="page-hero">
+    <div class="chapter-label">Chapter 2d · Know the Process</div>
+    <h1>The Urable <em>Sales Funnel</em></h1>
+    <div class="subtitle">Understand how leads come in, how they evaluate Urable, and how you convert them to paying customers.</div>
+  </div>
+
+  <div class="phase-timeline">
+    <div class="phase">
+      <div class="phase-dot-col"><div class="phase-dot blue" style="font-size:10px;">TOP</div><div class="phase-line"></div></div>
+      <div class="phase-body">
+        <div class="phase-title">Top of Funnel — Awareness</div>
+        <div class="phase-subtitle">How prospects find Urable before they ever talk to you</div>
+        <div class="phase-items">
+          <span>Instagram & Facebook Ads (targeted to detailing/automotive businesses)</span>
+          <span>YouTube Ads (walkthroughs, testimonials)</span>
+          <span>Conferences & Industry Events</span>
+          <span>Word of Mouth from existing users</span>
+          <span>Sponsored Trainings</span>
+          <span>Facebook Groups (detailing community)</span>
+          <span>Google Search</span>
+        </div>
+      </div>
+    </div>
+    <div class="phase">
+      <div class="phase-dot-col"><div class="phase-dot gold" style="font-size:10px;">MID</div><div class="phase-line"></div></div>
+      <div class="phase-body">
+        <div class="phase-title">Middle of Funnel — Consideration</div>
+        <div class="phase-subtitle">Prospect is evaluating whether Urable is right for them</div>
+        <div class="phase-items">
+          <span>Visiting urable.com, pricing, features pages</span>
+          <span>Watching product demo videos</span>
+          <span>Signing up for a free trial ← This is often when you enter the picture</span>
+          <span>Attending a live demo or webinar</span>
+          <span>Reading customer stories (UrStory / Instagram)</span>
+          <span>Comparing Urable with competitors</span>
+        </div>
+      </div>
+    </div>
+    <div class="phase">
+      <div class="phase-dot-col"><div class="phase-dot green" style="font-size:10px;">BOT</div></div>
+      <div class="phase-body">
+        <div class="phase-title">Bottom of Funnel — Decision</div>
+        <div class="phase-subtitle">This is your zone — convert to paid</div>
+        <div class="phase-items">
+          <span>1:1 Sales Demo (personalized to their business)</span>
+          <span>Onboarding Consultation (preview of white-glove setup)</span>
+          <span>Trial-to-Paid conversion (show value fast, push to subscribe)</span>
+          <span>Clear pricing, transparent plans — no hidden fees</span>
+          <span>Customer Success team support during trial</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout">Your primary job is to <strong>maximize show rate at demo</strong> and <strong>drive trial activation</strong> — those two moments make or break the funnel for your prospects.</div>
+</div>
+
+<!-- ─── COMPETITORS ─── -->
+<div class="page" id="page-competitors">
+  <div class="page-hero">
+    <div class="chapter-label">Chapter 3 · Competitive Intel</div>
+    <h1>Know Your <em>Competition</em></h1>
+    <div class="subtitle">Position with confidence. Never trash competitors — show why Urable is the right fit for their specific business.</div>
+  </div>
+
+  <div class="callout warning">Never badmouth competitors. Position Urable's strengths. The goal is to make the prospect feel confident they're choosing the right tool — not that a competitor is bad.</div>
+
+  <h2>Quick One-Liners by Competitor</h2>
+
+  <div class="script-block" data-label="vs. Jobber">
+    "If you were mowing lawns or doing HVAC, Jobber's great. For detailing, Urable's inspections, detailing-specific booking, and built-in reminders are much tighter out-of-the-box. The biggest thing with Jobber is the 'gotcha' pricing. With Urable, what you see is what you get on our pricing page."
+  </div>
+  <div class="script-block" data-label="vs. Square" class="gold">
+    "Square is perfect for taking payments and simple appointments. Urable adds detailing workflows — inspections, upsell-ready booking, and shop-grade reminders — that Square just doesn't have."
+  </div>
+  <div class="script-block" data-label="vs. Fieldd" class="green">
+    "Fieldd shines for complex dispatch and routing across many trades. Urable is simpler to run a detailing shop day-to-day — purpose-built screens, inspections, and communication tools."
+  </div>
+  <div class="script-block" data-label="vs. MobileTechRx (MTRX)" class="purple">
+    "MTRX is strong on estimating and recon. Urable covers the whole shop: booking, work orders, inspections, reminders, and integrated payments — all in one system."
+  </div>
+
+  <h2>Side-by-Side Comparison</h2>
+  <table class="comp-table">
+    <thead>
+      <tr>
+        <th>Feature</th>
+        <th class="urable-col">✦ Urable</th>
+        <th>Jobber</th>
+        <th>Square</th>
+        <th>MobileTechRx</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Built for auto/detailing</td><td class="urable-col win">✦ Purpose-built</td><td><span class="lose">✗</span> Generic field svc</td><td><span class="lose">✗</span> Generic POS</td><td><span class="neutral">~</span> Recon-focused</td></tr>
+      <tr><td>Photo/Video Inspections</td><td class="urable-col win">✦ Built-in, job-linked</td><td><span class="neutral">~</span> Limited</td><td><span class="lose">✗</span> No</td><td><span class="win">✓</span> Strong</td></tr>
+      <tr><td>Virtual Shop / Online Booking</td><td class="urable-col win">✦ Automated 24/7 sales tool</td><td><span class="win">✓</span> Basic</td><td><span class="win">✓</span> Basic</td><td><span class="lose">✗</span> No</td></tr>
+      <tr><td>Automated Messaging</td><td class="urable-col win">✦ Full automation suite</td><td><span class="win">✓</span> Basic reminders</td><td><span class="lose">✗</span> No</td><td><span class="neutral">~</span> Limited</td></tr>
+      <tr><td>Line Item Scheduling (PPF)</td><td class="urable-col win">✦ Full project mgmt</td><td><span class="lose">✗</span> Not available</td><td><span class="lose">✗</span> No</td><td><span class="lose">✗</span> No</td></tr>
+      <tr><td>Transparent Pricing</td><td class="urable-col win">✦ What you see = what you pay</td><td><span class="lose">✗</span> "Gotcha" pricing</td><td><span class="win">✓</span> Transparent</td><td><span class="neutral">~</span> Varies</td></tr>
+      <tr><td>Integrated Payments</td><td class="urable-col win">✦ UrPay — fully integrated</td><td><span class="win">✓</span> Stripe integration</td><td><span class="win">✓</span> Native payments</td><td><span class="neutral">~</span> Limited</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ─── SCRIPTS ─── -->
+<div class="page" id="page-scripts">
+  <div class="page-hero">
+    <div class="chapter-label">Chapter 4 · Selling Urable</div>
+    <h1>Scripts <em>& Talk Tracks</em></h1>
+    <div class="subtitle">Real scripts from your actual call flows. Internalize the intent — adapt to sound like yourself.</div>
+  </div>
+  <div class="callout">The best reps don't sound scripted. Use these as guardrails, not handcuffs. The goal is to internalize the <strong>intent</strong> of each stage.</div>
+
+  <h2>Front End Call — New Trial Sign-Up</h2>
+  <p style="color:var(--muted); font-size:13px; margin-bottom:4px;">Use when someone has just started a free trial and you're making first contact.</p>
+  <div class="script-block" data-label="Opening">
+    "Hey good morning, my name is [First Name] and I'm reaching out from Urable. I was looking to speak with [customer name] please."
+  </div>
+  <div class="script-block" data-label="After Connection" class="gold">
+    "I was just giving you a quick call today because I saw that you started a free trial with us recently, so we just try to reach out early on and make sure you guys feel supported — we always like to make sure you have everything you need to get familiar with Urable."<br><br>
+    [Chit chat, answer basic questions]<br><br>
+    "That's awesome — honestly, the easiest and fastest way to start seeing results with Urable is to hop on a quick demo with us. If you're open to it, I'll shoot you a quick text after this with a link to book a time that works for you."
+  </div>
+  <div class="script-block" data-label="If They Don't Want a Demo" class="green">
+    "Totally fine! I'm certainly not here to push you into anything you aren't looking for. Just wanted to let you know we're always available via live chat in the app or on the website, and you can reach us during regular business hours Monday through Friday on this number. Is there anything else I can help you with today?"
+  </div>
+  <div class="script-block" data-label="Voicemail">
+    "If you'd like to give us a call or text back with questions, or to schedule a demo — anything at all — we certainly welcome that. We can be reached right on this number: 610-510-4846. Either way, hope you're having a great week and we look forward to speaking with you soon. Buh bye!"
+  </div>
+
+  <h2>Trial Ending / Back End Call</h2>
+  <p style="color:var(--muted); font-size:13px; margin-bottom:4px;">Use when a free trial is approaching its end.</p>
+  <div class="script-block" data-label="Opening">
+    "Hey, good morning — this is [First Name] reaching out from Urable! I saw that you're coming up on the end of your free trial, so just reaching out to offer any additional support you may be looking for."
+  </div>
+  <div class="script-block" data-label="Pivot to Demo" class="gold">
+    "Honestly, the easiest way for me to answer those outstanding questions would be to hop on a quick demo. Do you have 15 minutes today? I can text you a link to jump on my calendar right now."
+  </div>
+  <div class="script-block" data-label="If You Don't Know the Answer" class="purple">
+    "You know what — I want to make sure I'm giving you the correct guidance here. Would you mind holding for one second while I get my director on the phone?"
+  </div>
+
+  <h2>Key Numbers & Links</h2>
+  <div class="script-block" data-label="Quick Reference">
+    📞 Urable Sales Phone: <strong>610-510-4846</strong><br>
+    📅 Demo Booking: <strong>calendly.com/urable/demo</strong> (or use your personal Calendly link)<br>
+    🌐 Website: <strong>urable.com</strong><br>
+    🛠️ App Login: <strong>app.urable.com</strong>
+  </div>
+</div>
+
+<!-- ─── DEMO GUIDE ─── -->
+<div class="page" id="page-demo">
+  <div class="page-hero">
+    <div class="chapter-label">Chapter 5 · Selling Urable</div>
+    <h1>The Urable <em>Demo Guide</em></h1>
+    <div class="subtitle">How to run a demo that converts. What to show, what to say, and what to skip.</div>
+  </div>
+
+  <div class="callout">A great demo is a <strong>tailored story</strong>, not a feature tour. Show what matters to this prospect based on what you learned in discovery. Let them guide it if they want — but default to the full flow if unsure.</div>
+
+  <h2>Pre-Demo Checklist</h2>
+  <ul class="checklist" id="checklist-demo">
+    <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span class="check-label">Review discovery notes — what are their top 2–3 pain points?</span></li>
+    <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span class="check-label">Have sandbox account loaded with real-looking sample data</span></li>
+    <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span class="check-label">Know which industry/profile they are — use the right emphasis</span></li>
+    <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span class="check-label">Test screen share before the call</span></li>
+    <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span class="check-label">Have pricing page open in a separate tab</span></li>
+    <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span class="check-label">Know which plan to recommend based on their profile</span></li>
+  </ul>
+
+  <h2>The Full Demo Flow</h2>
+  <div class="demo-steps">
+    <div class="demo-step"><div class="demo-step-num">1</div><div class="demo-step-body"><div class="step-title">Build Connection + Rapport</div><div class="step-detail">"Hey there, thanks so much for taking the time to hop on today. Before we dive in — how's your day going?" Keep it light. Build a real connection before you go anywhere near the product.</div></div></div>
+    <div class="demo-step"><div class="demo-step-num">2</div><div class="demo-step-body"><div class="step-title">How Did They Find Urable?</div><div class="step-detail">"Just out of curiosity — how did you first come across Urable? Was it online, social media, a training, or word of mouth?" Helps you understand their frame of reference and motivation.</div></div></div>
+    <div class="demo-step"><div class="demo-step-num">3</div><div class="demo-step-body"><div class="step-title">Uncover the Pain Points</div><div class="step-detail">"What brings you to us today? What have you guys been struggling with in your business that you're hoping Urable can help solve?" Actively listen, take notes, and acknowledge: "Got it — we hear that a lot from businesses in your stage/industry."</div></div></div>
+    <div class="demo-step"><div class="demo-step-num">4</div><div class="demo-step-body"><div class="step-title">Set the Agenda</div><div class="step-detail">"If you already know specific features you want to dig into, I'm happy to start there. Or if you'd prefer a general overview, I can do that too. I want to make the best use of your time — feel free to guide this." If unsure, default to the full demo.</div></div></div>
+    <div class="demo-step"><div class="demo-step-num">5</div><div class="demo-step-body"><div class="step-title">Home Screen + 7 Tabs Walkthrough</div><div class="step-detail">"Let's start with the home screen — this is your operational hub." Show all branding is customizable. Walk the 7 tabs: jobs, clients, scheduling, communication, payments. Keep it fast — this is orientation, not the whole show.</div></div></div>
+    <div class="demo-step"><div class="demo-step-num">6</div><div class="demo-step-body"><div class="step-title">Quick Job Workflow</div><div class="step-detail">Show the full job process — booking to assigning, confirming, getting paid. "This whole workflow is designed to be fast, intuitive, and highly customizable." Emphasize the professional output the customer sees.</div></div></div>
+    <div class="demo-step"><div class="demo-step-num">7</div><div class="demo-step-body"><div class="step-title">Automated Messaging</div><div class="step-detail">"You can set up automated reminders and follow-ups that keep your clients informed without lifting a finger — texts, emails, confirmations — all built-in and totally customizable." Pause here. Let it land.</div></div></div>
+    <div class="demo-step"><div class="demo-step-num">8</div><div class="demo-step-body"><div class="step-title">Virtual Shop (Big Moment)</div><div class="step-detail">"How do customers reach out for quotes now — DM, text, call?" [Listen] "The Virtual Shop acts like your 24/7 sales rep. It quotes, schedules, and collects deposits without any effort on your part. Book 2 more jobs a week — that's roughly $20K/year." This is your hero feature. Give it time.</div></div></div>
+    <div class="demo-step"><div class="demo-step-num">9</div><div class="demo-step-body"><div class="step-title">Employees & Resources</div><div class="step-detail">"We don't charge per employee — scale freely. Different access levels by role. Everything ties back to scheduling and resource allocation."</div></div></div>
+    <div class="demo-step"><div class="demo-step-num">10</div><div class="demo-step-body"><div class="step-title">Payments (UrPay)</div><div class="step-detail">"Getting paid is seamless — deposits, full payments, split payments, tipping, subscriptions. Overdue invoices tracked automatically. All integrated — no separate app."</div></div></div>
+    <div class="demo-step"><div class="demo-step-num">11</div><div class="demo-step-body"><div class="step-title">Help Center (Don't Skip This)</div><div class="step-detail">"One of the most underrated parts of Urable — our Help Center. Videos, guides, tutorials. Plus our team is super responsive. You are never left figuring things out alone." This addresses the "what if I get stuck?" fear before they voice it.</div></div></div>
+    <div class="demo-step"><div class="demo-step-num">12</div><div class="demo-step-body"><div class="step-title">Wrap Up + CTA</div><div class="step-detail">"So what are your thoughts so far? Would you like me to help you get set up with a trial, or do you have specific follow-up questions?" → Push toward free trial sign-up or Account Set Up Q&A booking.</div></div></div>
+  </div>
+
+  <div class="callout warning">Don't over-demo. 25–30 minutes is the sweet spot. If you're still talking at 40 minutes, you've lost them. Less is more.</div>
+</div>
+
+<!-- ─── OBJECTIONS ─── -->
+<div class="page" id="page-objections">
+  <div class="page-hero">
+    <div class="chapter-label">Chapter 6 · Selling Urable</div>
+    <h1>Objection <em>Handling</em></h1>
+    <div class="subtitle">Objections aren't rejections — they're questions in disguise. Acknowledge first, then reframe.</div>
+  </div>
+  <div class="callout info">The golden rule: <strong>acknowledge, don't argue.</strong> Validate their concern, then reframe toward value.</div>
+
+  <table class="obj-table">
+    <thead><tr><th>Objection</th><th>What They Really Mean</th><th>How to Respond</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><div class="obj-tag price">PRICE</div><br>"It's too expensive."</td>
+        <td>"I'm not sure the value justifies the cost."</td>
+        <td>"Totally fair — can I ask what you're paying today to manage bookings, messaging, and payments separately? For most customers, those tools alone cost more than Urable. And that's before counting your time. What would 5–8 hours back per week be worth to you?"</td>
+      </tr>
+      <tr>
+        <td><div class="obj-tag timing">TIMING</div><br>"I'm too busy right now."</td>
+        <td>"I'm worried about onboarding friction."</td>
+        <td>"That's the #1 reason people say they waited — and then regret it. Setup is lighter than you'd expect; most customers are live in under a day. Honestly, the busier you are, the more this pays off — that's when the automation matters most."</td>
+      </tr>
+      <tr>
+        <td><div class="obj-tag product">PRODUCT</div><br>"I don't need all of this."</td>
+        <td>"Some features feel irrelevant."</td>
+        <td>"You don't have to use every feature on day one — nobody does. Most customers start with quoting, messaging, and payments, and adopt more over time. Start where it makes sense for your business."</td>
+      </tr>
+      <tr>
+        <td><div class="obj-tag competitor">COMPETITOR</div><br>"I already use Jobber / Square / etc."</td>
+        <td>"Why would I switch?"</td>
+        <td>"Makes sense — switching is a real decision. Can I ask what made you choose [X]? [Listen] And is there anything it doesn't do well for your type of work?" [Find the gap, show Urable filling it.]</td>
+      </tr>
+      <tr>
+        <td><div class="obj-tag timing">TIMING</div><br>"Let me think about it."</td>
+        <td>"I need more information or reassurance."</td>
+        <td>"Of course — what specifically do you want to think through? Is it the price, the timing, or something about the product?" [Get specific. A vague 'think about it' almost never closes on its own.]</td>
+      </tr>
+      <tr>
+        <td><div class="obj-tag product">PRODUCT</div><br>"I need to ask my partner."</td>
+        <td>"I don't have full decision-making authority."</td>
+        <td>"Absolutely — makes total sense. What's the best way to get the two of you on a quick call together? I've found it's much easier to answer questions in real time than over email. Could we do 20 minutes later this week?"</td>
+      </tr>
+      <tr>
+        <td><div class="obj-tag price">PRICE</div><br>"Can you do better on price?"</td>
+        <td>"I want to feel like I'm getting a deal."</td>
+        <td>"I appreciate you asking directly. Let me see what I can do. [Check your discount authority.] More importantly — what would make the value equation feel right for you?"</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Migration Objection</h2>
+  <div class="script-block" data-label="Migration / Switching Concerns">
+    "The migration concern is one I hear a lot — and honestly, it's a fair one. Here's what I can tell you: there's a zero-downtime plan, you have full access to practice in a sandbox before going live, and our team provides concierge-level support during the transition. No one is dropped and left to figure it out alone."
+  </div>
+
+  <div class="callout warning">Never send a proposal for a partner/stakeholder to review on their own. You can't close a deal you're not in the room for. Always get the decision-makers on a call together.</div>
+</div>
+
+<!-- ─── AE CADENCE ─── -->
+<div class="page" id="page-cadence">
+  <div class="page-hero">
+    <div class="chapter-label">Chapter 7 · Selling Urable</div>
+    <h1>AE Cadence <em>by Stage</em></h1>
+    <div class="subtitle">The tactical layer — exactly what you do at each pipeline stage. This is your daily playbook.</div>
+  </div>
+
+  <div class="callout alert"><strong>Critical Reminder:</strong> There are NO automated SMS campaigns anymore. ALL customer communications fall on you. Every text, every follow-up is your responsibility.</div>
+
+  <div class="cadence-stage">
+    <div class="cadence-header"><div class="cadence-num">STAGE 1</div><div class="cadence-title">Demo Scheduled</div><div class="cadence-goal">Goal: Maximize show rate</div></div>
+    <div class="cadence-items">
+      <span><strong style="color:var(--text);">Immediately:</strong> Confirmation phone call + SMS</span>
+      <span><strong style="color:var(--text);">Day before:</strong> "Looking forward to meeting you" text</span>
+      <span><strong style="color:var(--text);">1 hour before:</strong> Reminder SMS</span>
+      <span><strong style="color:var(--danger);">No-show at 3–4 min:</strong> Immediate call/text to remind or reschedule</span>
+    </div>
+  </div>
+
+  <div class="cadence-stage">
+    <div class="cadence-header"><div class="cadence-num">STAGE 2</div><div class="cadence-title">Free Trialing / Nurturing</div><div class="cadence-goal">Goal: Drive to setup call + early value</div></div>
+    <div class="cadence-items">
+      <span><strong style="color:var(--text);">Day 0:</strong> Personalized activation email — "Let's get started"</span>
+      <span><strong style="color:var(--text);">Day 1:</strong> Quick check-in call</span>
+      <span><strong style="color:var(--text);">Day 3:</strong> Help them create their first estimate or booking</span>
+      <span><strong style="color:var(--text);">Day 5:</strong> Send a vertical-specific tip or value video</span>
+      <span><strong style="color:var(--text);">Day 7:</strong> Push to schedule Account Setup (Onboarding Call)</span>
+      <span><strong style="color:var(--text);">Day 10:</strong> Light nudge call</span>
+      <span><strong style="color:var(--text);">Day 14:</strong> "Let's get you fully launched" conversation — push toward Onboarding Call</span>
+    </div>
+  </div>
+
+  <div class="cadence-stage">
+    <div class="cadence-header"><div class="cadence-num">STAGE 3</div><div class="cadence-title">Account Setup Scheduled</div><div class="cadence-goal">Goal: Get customer to show up prepared</div></div>
+    <div class="cadence-items">
+      <span><strong style="color:var(--text);">Immediately:</strong> Personalized prep message</span>
+      <span><strong style="color:var(--text);">24 hours before:</strong> Reminder</span>
+      <span><strong style="color:var(--text);">Day of:</strong> Quick text confirming attendance</span>
+    </div>
+  </div>
+
+  <div class="cadence-stage">
+    <div class="cadence-header"><div class="cadence-num">STAGE 4</div><div class="cadence-title">Account Setup Complete</div><div class="cadence-goal">Goal: System configured → operational use</div></div>
+    <div class="cadence-items">
+      <span><strong style="color:var(--text);">Within 24 hours:</strong> AE check-in</span>
+      <span><strong style="color:var(--text);">Days 2–3:</strong> Help them run a real workflow in their account</span>
+      <span><strong style="color:var(--text);">Days 5–7:</strong> Push toward subscription decision</span>
+    </div>
+  </div>
+
+  <div class="cadence-stage">
+    <div class="cadence-header"><div class="cadence-num">STAGE 5</div><div class="cadence-title">Onboarding</div><div class="cadence-goal">Goal: Support CX, close subscription</div></div>
+    <div class="cadence-items">
+      <span><strong style="color:var(--text);">After each CX session:</strong> Quick follow-up from you</span>
+      <span><strong style="color:var(--text);">Ongoing:</strong> Identify objections early — don't wait for them to ghost</span>
+      <span><strong style="color:var(--gold);">Key:</strong> Push for subscription as soon as value appears — don't wait for the trial to expire</span>
+    </div>
+  </div>
+
+  <div class="cadence-stage">
+    <div class="cadence-header"><div class="cadence-num">STAGE 6</div><div class="cadence-title">Subscribed</div><div class="cadence-goal">Goal: Retention, satisfaction, expansion</div></div>
+    <div class="cadence-items">
+      <span><strong style="color:var(--text);">30-day call:</strong> Check in, celebrate their wins</span>
+      <span><strong style="color:var(--text);">Ongoing:</strong> Continue messaging about support resources</span>
+      <span><strong style="color:var(--success);">Look for:</strong> Expansion opportunities, upgrade to higher plan, review requests</span>
+    </div>
+  </div>
+</div>
+
+<!-- ─── FOLLOW-UP TEMPLATES ─── -->
+<div class="page" id="page-followup">
+  <div class="page-hero">
+    <div class="chapter-label">Chapter 8 · Follow-Up & Close</div>
+    <h1>Follow-Up <em>Templates</em></h1>
+    <div class="subtitle">Copy, personalize, and send. Always add a personal touch — never send these word-for-word without customizing.</div>
+  </div>
+
+  <h2>Post-Demo Email — Account Setup Q&A</h2>
+  <div class="script-block" data-label="Email Template">
+    Subject: Your Next Step with Urable — Account Set Up Q&A<br><br>
+    Hi [First Name],<br><br>
+    Thanks again for taking the time to hop on a demo! As we discussed, your next step with Urable is to sign up for the Account Set Up Q&A below so we can meet to tailor Urable specifically to your business!<br><br>
+    👉 [Account Set Up Q&A Link]<br><br>
+    The Customer Success team will meet with you on that call to help you get everything built out in your account. Looking forward to connecting again soon!<br><br>
+    Best,<br>
+    [Your Name]
+  </div>
+
+  <h2>Missed Demo Template</h2>
+  <div class="script-block" data-label="Email / SMS Template" class="gold">
+    Hello!<br><br>
+    Looks like something must have come up and you weren't able to join our video call. If you'd like to reschedule to a day and time that works better for you, feel free to use the <strong>Book a Demo</strong> button at urable.com — or just reply here and I'll find a time that works.<br><br>
+    Thanks,<br>
+    [Your Name]
+  </div>
+
+  <h2>Trial Activation Email (Day 0)</h2>
+  <div class="script-block" data-label="Personalized Activation Email" class="green">
+    Subject: Let's get you started with Urable 🚀<br><br>
+    Hi [First Name],<br><br>
+    Welcome to Urable! I'm [Your Name] and I'm here to make sure you get the most out of your free trial.<br><br>
+    The fastest way to see real results? Hop on a quick 20-minute demo with me so I can set it up around your specific business — your services, your customers, your workflow.<br><br>
+    👉 [Your Calendly Link]<br><br>
+    In the meantime, feel free to explore the app and reach out on this number if anything comes up.<br><br>
+    Looking forward to connecting,<br>
+    [Your Name]<br>
+    610-510-4846
+  </div>
+
+  <h2>Trial Ending — Urgency Push (Day 12–14)</h2>
+  <div class="script-block" data-label="Trial Ending Nudge" class="purple">
+    Hi [First Name] — just wanted to check in as you're coming up on the end of your trial.<br><br>
+    I don't want you to lose your setup before we've had a chance to get it fully working for your business. If there are any outstanding questions, I'm happy to jump on a quick call and get them answered.<br><br>
+    👉 [Your Calendly Link]<br><br>
+    Talk soon,<br>
+    [Your Name]
+  </div>
+
+  <div class="callout">Always personalize the opening line — reference something specific from your last conversation. It takes 30 seconds and dramatically increases response rate.</div>
+</div>
+
+<!-- ─── RESOURCES ─── -->
+<div class="page" id="page-resources">
+  <div class="page-hero">
+    <div class="chapter-label">Tools & Resources</div>
+    <h1>Contacts <em>& Resources</em></h1>
+    <div class="subtitle">Everything you need, bookmarked. Update this section as you get new links and tools.</div>
+  </div>
+
+  <h2>Key Team Contacts</h2>
+  <div class="contact-grid">
+    <div class="contact-card"><div class="contact-role">Sales Lead</div><div class="contact-name">Ryan Buttenbaum</div><div class="contact-title">Director of Sales & Marketing</div><div class="contact-email">Go to for: all sales questions, deal support, coaching</div></div>
+    <div class="contact-card"><div class="contact-role">Customer Experience</div><div class="contact-name">Taylor Mulligan</div><div class="contact-title">Director of Customer Experience</div><div class="contact-email">taylor@urable.com · Go to for: onboarding, product training</div></div>
+    <div class="contact-card"><div class="contact-role">Technical</div><div class="contact-name">Kris Abens</div><div class="contact-title">Head of Operations</div><div class="contact-email">Go to for: technical issues, product escalations</div></div>
+  </div>
+
+  <h2>Essential Links</h2>
+  <div class="card-grid">
+    <div class="card"><div class="card-icon">🌐</div><div class="card-title">Urable Website</div><div class="card-desc"><a href="https://urable.com" target="_blank">urable.com</a> — Marketing site, product info, customer stories</div></div>
+    <div class="card"><div class="card-icon">🔐</div><div class="card-title">App Login</div><div class="card-desc"><a href="https://app.urable.com" target="_blank">app.urable.com</a> — Live app</div></div>
+    <div class="card"><div class="card-icon">🧪</div><div class="card-title">Dev Account</div><div class="card-desc"><a href="https://dev-app.urable.com" target="_blank">dev-app.urable.com</a> — Your sandbox for practice and demos</div></div>
+    <div class="card"><div class="card-icon">💲</div><div class="card-title">Pricing</div><div class="card-desc"><a href="https://urable.com/pricing" target="_blank">urable.com/pricing</a> — Know this cold</div></div>
+    <div class="card"><div class="card-icon">📅</div><div class="card-title">Demo Booking</div><div class="card-desc"><a href="https://calendly.com/urable/demo" target="_blank">calendly.com/urable/demo</a> — Shared + use your personal link</div></div>
+    <div class="card"><div class="card-icon">📞</div><div class="card-title">Sales Phone</div><div class="card-desc"><strong>610-510-4846</strong> — Urable Sales Line</div></div>
+    <div class="card"><div class="card-icon">📖</div><div class="card-title">Blog</div><div class="card-desc"><a href="https://urable.com/blog" target="_blank">urable.com/blog</a> — Share with prospects</div></div>
+    <div class="card"><div class="card-icon">🎥</div><div class="card-title">UrStory / YouTube</div><div class="card-desc">Customer success videos — use as social proof with hesitant prospects</div></div>
+    <div class="card"><div class="card-icon">👥</div><div class="card-title">Pro User Group</div><div class="card-desc">Private Facebook community — follow to understand real customer voice</div></div>
+  </div>
+
+  <h2>Internal Tools</h2>
+  <div class="script-block" data-label="Update These with Your Team Links">
+    💬 Discord — #sales-team channel<br>
+    📁 <a href="https://drive.google.com/drive/folders/1Ei4o4o3QGTllwD4bAgppPjirpxW6AqiT?usp=drive_link" target="_blank">Google Drive — AE Resource Folder</a><br>
+    📋 <a href="https://docs.google.com/presentation/d/1x5-ggf6tZ0SGFAfhn_yPmsqbG1ZM_b23/edit?usp=drive_link&ouid=108793024543031416790&rtpof=true&sd=true" target="_blank">Urable to Onboard Presentation</a><br>
+    🧪 Dev Account: dev-app.urable.com<br>
+    📝 Account Set Up Q&A Booking: [Add link]
+  </div>
+
+  <h2>Customer Success Stories to Use in Sales</h2>
+  <div class="card-grid">
+    <div class="card"><div class="card-icon">🤝</div><div class="card-title">Texas Shine Detailing</div><div class="card-desc">"Urable lets me step back and focus on the clientele." Use for solo detailers stuck in admin work.</div></div>
+    <div class="card"><div class="card-icon">🤝</div><div class="card-title">Atlanta Ceramic Coating & PPF</div><div class="card-desc">"Turbo charged our ability to organize." Use for PPF shops and multi-service operators.</div></div>
+    <div class="card"><div class="card-icon">🤝</div><div class="card-title">Kimball's Hands On Detailing</div><div class="card-desc">"My business is only going to grow using Urable." Great for growth-minded prospects.</div></div>
+  </div>
+
+  <div class="callout">Add new customer stories here as you hear them in the field. Real social proof from real businesses is one of your most powerful sales assets.</div>
+</div>
+
+</main>
+</div>
+
+<script>
+function showPage(id, navEl) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  var page = document.getElementById('page-' + id);
+  if (page) page.classList.add('active');
+  // Find matching nav item by data-page if navEl not passed
+  if (navEl) {
+    navEl.classList.add('active');
+  } else {
+    var found = document.querySelector('[data-page="' + id + '"]');
+    if (found) found.classList.add('active');
+  }
+  window.scrollTo(0, 0);
+  updateProgress();
+}
+
+function toggleCheck(li) {
+  li.classList.toggle('checked');
+  saveChecks();
+  updateProgress();
+}
+
+function saveChecks() {
+  const state = {};
+  document.querySelectorAll('.checklist li').forEach((li, i) => {
+    state[i] = li.classList.contains('checked');
+  });
+  try { localStorage.setItem('urable_pb_v2', JSON.stringify(state)); } catch(e) {}
+}
+
+function loadChecks() {
+  try {
+    const state = JSON.parse(localStorage.getItem('urable_pb_v2') || '{}');
+    document.querySelectorAll('.checklist li').forEach((li, i) => {
+      if (state[i]) li.classList.add('checked');
+    });
+  } catch(e) {}
+}
+
+function updateProgress() {
+  const allLists = document.querySelectorAll('#page-onboarding .checklist li, #page-training .checklist li');
+  const doneLists = document.querySelectorAll('#page-onboarding .checklist li.checked, #page-training .checklist li.checked');
+  const total = allLists.length;
+  const done = doneLists.length;
+  if (total === 0) return;
+  const pct = Math.round((done / total) * 100);
+  const fill = document.getElementById('progress-fill');
+  const label = document.getElementById('check-progress');
+  if (fill) fill.style.width = pct + '%';
+  if (label) label.textContent = done + ' / ' + total + ' complete';
+}
+
+loadChecks();
+updateProgress();
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<header id="topbar" role="banner" aria-label="Main header">
+  <div class="logo">Urable <span>Playbook</span></div>
+  <div class="tagline">Account Executive Onboarding & Reference · v3.1</div>
+  <div class="spacer"></div>
+  <div id="search-wrap">
+    <mat-icon id="search-icon">search</mat-icon>
+    <input id="search" type="text" placeholder="Search playbook…">
+  </div>
+  <button id="theme-toggle" aria-label="Toggle dark/light theme" (click)="toggleTheme()">
+    <mat-icon>{{ theme() === 'dark' ? 'light_mode' : 'dark_mode' }}</mat-icon>
+  </button>
+  <div class="version">Owner: Ryan Buttenbaum</div>
+</header>
+
+<p>header works!</p>

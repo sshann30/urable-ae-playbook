@@ -1,0 +1,40 @@
+/* Objection Handling Table Styles */
+.obj-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 32px 0;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.obj-table th, .obj-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  font-size: 14px;
+}
+.obj-table th {
+  background: var(--bg3);
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.obj-table tr:last-child td {
+  border-bottom: none;
+}
+.obj-tag {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #000;
+  background: var(--muted);
+  margin-right: 6px;
+}
+.obj-tag.price { background: var(--danger); color: #fff; }
+.obj-tag.timing { background: var(--gold); color: #000; }
+.obj-tag.product { background: var(--success); color: #000; }
